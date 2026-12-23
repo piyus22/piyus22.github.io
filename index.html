@@ -2,13 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Piyus Mohanty, AI for human health</title>
     <meta
       name="description"
       content="I build AI for human health. Biological data scientist at Tempus AI in Chicago, working across agentic AI, data science and bioinformatics."
     />
     <link rel="canonical" href="https://piyus22.github.io/" />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#c3d3ca" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Piyus Mohanty, AI for human health" />
@@ -37,19 +38,24 @@
       rel="preload"
       as="image"
       href="images/helix-wide.webp"
-      media="(min-width: 861px)"
+      media="(min-width: 861px), (max-height: 500px)"
       fetchpriority="high"
     />
     <link
       rel="preload"
       as="image"
       href="images/helix-tall.webp"
-      media="(max-width: 860px)"
+      media="(max-width: 860px) and (min-height: 501px)"
       fetchpriority="high"
     />
     <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="css/phone.css"
+      media="(max-width: 860px), (orientation: landscape) and (max-height: 500px) and (pointer: coarse)"
+    />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

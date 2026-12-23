@@ -1,0 +1,247 @@
+/* Phones only: index.html loads these rules for narrow screens and for phones held sideways. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 0;
+}
+html:has(.film[open]) {
+  overflow: hidden;
+}
+:root {
+  --h2: clamp(34px, 10.8vw, 56px);
+}
+a,
+button,
+summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.w {
+  width: auto;
+  margin-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
+}
+
+/* Safari lets the page show through behind its clock and toolbar, where the canvas does not reach.
+   Soft edges dissolve the helix there instead of cutting it in a straight line. */
+#gl,
+#poster {
+  -webkit-mask-image: linear-gradient(transparent, #000 64px, #000 calc(100svh - 90px), transparent 100svh);
+  mask-image: linear-gradient(transparent, #000 64px, #000 calc(100svh - 90px), transparent 100svh);
+}
+.hero .t::before,
+.ch .t::before {
+  bottom: -90px;
+  background: linear-gradient(#c3d3ca00, var(--bg) 70px, var(--bg) calc(100% - 90px), #c3d3ca00);
+}
+h1 {
+  line-height: 1.06;
+}
+.film video {
+  outline: none;
+}
+
+/* The menu steps aside while you read on and returns as soon as you scroll back. */
+nav {
+  position: fixed;
+  top: 14px;
+  left: auto; /* a full-width bar would make Safari paint a strip behind the clock */
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+nav.away:not(:focus-within) {
+  opacity: 0;
+  visibility: hidden;
+}
+nav b {
+  display: none; /* the name is already the headline right below */
+}
+.menu {
+  pointer-events: auto;
+}
+.menu summary {
+  padding: 10px 22px;
+}
+.menu ul {
+  width: 230px;
+}
+.menu li a {
+  padding: 11px 24px;
+}
+.menu li a:active {
+  background: #14302a14;
+}
+.btn,
+.play,
+.menu summary {
+  transition: transform 0.15s;
+}
+.btn:active,
+.play:active,
+.menu summary:active {
+  transform: scale(0.97);
+}
+
+#edu {
+  scroll-margin-top: 40px;
+}
+
+/* Name, sentence and button all fit on the first screen, whatever the phone. */
+.hero {
+  padding-top: clamp(170px, 100svh - 420px, 52svh);
+}
+.hero .lead {
+  margin: 20px 0 24px;
+}
+.btn {
+  margin-right: 22px;
+}
+.hero a:not(.btn) {
+  display: inline-block;
+  padding: 10px 0;
+}
+.go {
+  padding: 12px 0;
+}
+.mo a,
+.it a {
+  padding-block: 11px;
+}
+.cx {
+  gap: 0;
+  margin-top: 22px;
+  justify-items: start;
+}
+.cx a {
+  padding: 8px 0;
+}
+.about img {
+  max-width: 420px;
+}
+.mo,
+.sk {
+  gap: 24px;
+}
+.mo > div,
+.sk > div {
+  padding-top: 24px;
+  border-top: 1px solid #cfc7b6;
+}
+
+@media (max-width: 560px) {
+  .aw {
+    grid-template-columns: 112px 1fr;
+    gap: 18px 20px;
+    align-items: center;
+  }
+  .aw div {
+    display: contents;
+  }
+  .aw .face {
+    width: 112px;
+  }
+  .aw blockquote {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
+@media (max-width: 350px) {
+  .hero .lead {
+    font-size: 18px;
+    margin: 14px 0 18px;
+  }
+  .btn {
+    padding: 13px 20px;
+    margin-right: 16px;
+  }
+}
+
+/* Held sideways: words on the left, helix on the right. */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  :root {
+    --body: 17px;
+    --lead: 19px;
+    --h3: 24px;
+    --h1: 50px;
+    --h2: 36px;
+    --pad: 56px;
+  }
+  #poster {
+    background: url(../images/helix-wide.webp) 50% 50% / auto 100% no-repeat;
+  }
+  #gl,
+  #poster {
+    -webkit-mask-image: linear-gradient(transparent, #000 64px, #000 calc(100% - 90px), transparent);
+    mask-image: linear-gradient(transparent, #000 64px, #000 calc(100% - 90px), transparent);
+  }
+  .hero,
+  .ch,
+  .end {
+    align-items: center;
+    min-height: 100svh;
+    padding: 56px 0;
+  }
+  .hero {
+    padding: 20px 0;
+  }
+  .hero .lead {
+    font-size: 17px;
+    margin: 14px 0 18px;
+  }
+  .note {
+    display: none;
+  }
+  .hero .t,
+  .ch .t,
+  .ch.r .t,
+  .end .t {
+    width: 46%;
+    margin-left: 0;
+    padding-bottom: 0;
+  }
+  .hero .t::before,
+  .ch .t::before,
+  .end .t::before {
+    content: none;
+  }
+  .steps li {
+    grid-template-columns: 84px 1fr;
+    gap: 12px;
+  }
+  .about .w,
+  .win .w {
+    grid-template-columns: 34% 1fr;
+    gap: 44px;
+    align-items: start;
+  }
+  .about img {
+    width: calc(100% - 20px);
+    height: auto;
+    margin: 10px;
+  }
+  .medal {
+    width: 100%;
+  }
+  .win .x {
+    padding-top: var(--pad);
+  }
+  .mo,
+  .sk,
+  .ed {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 36px;
+  }
+  .ed div {
+    padding: 32px;
+  }
+  .film {
+    width: min(86vw, (100dvh - 96px) * 16 / 9);
+    max-height: none;
+  }
+  .menu ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 380px;
+  }
+}

@@ -10,6 +10,10 @@
     const i = Math.min(a.length - 2, Math.floor(p));
     return a[i] + (a[i + 1] - a[i]) * (p - i);
   };
+  // A phone held sideways keeps its words on the left and the helix on the right, whatever its width.
+  const sideways = matchMedia("(orientation: landscape) and (max-height: 500px) and (pointer: coarse)");
+  const small = () => W <= 860 || sideways.matches;
+  const upright = () => W <= 860 && !sideways.matches;
   const rest = (ms = 0) => new Promise((r) => setTimeout(r, ms));
 
   // Page positions are measured once and again only when the layout changes, never while scrolling.
@@ -38,6 +42,7 @@
   }
   new ResizeObserver(measure).observe(document.body);
   addEventListener("resize", measure);
+  sideways.addEventListener("change", () => resizeCanvas());
   measure();
 
   // Each open section owns one pose. The helix crosses the page in the gap between two sections,
@@ -47,11 +52,12 @@
     let i = 1;
     while (i < mid.length - 1 && mid[i] < c) i++;
     const f = Math.min(1, Math.max(0, (c - mid[i - 1]) / (mid[i] - mid[i - 1])));
+    const fades = !small();
     texts.forEach((t, k) => {
       if (!t) return;
       let o = 1;
-      if (W > 860 && k === i - 1 && texts[i]) o = 1 - ease((f - 0.2) / 0.16);
-      if (W > 860 && k === i && texts[i - 1]) o = ease((f - 0.64) / 0.16);
+      if (fades && k === i - 1 && texts[i]) o = 1 - ease((f - 0.2) / 0.16);
+      if (fades && k === i && texts[i - 1]) o = ease((f - 0.64) / 0.16);
       o = o.toFixed(3);
       if (t.dataset.o !== o) t.style.opacity = t.dataset.o = o;
     });
@@ -61,17 +67,53 @@
   // The launch video loads only when someone asks for it, and the helix rests while it plays.
   const film = document.querySelector(".film"),
     video = film.querySelector("video");
-  document.querySelector(".play").addEventListener("click", () => {
-    const tall = W <= 860 && innerHeight > innerWidth,
+  function load(at) {
+    const tall = matchMedia("(max-width: 860px) and (orientation: portrait)").matches,
       src = tall ? video.dataset.tall : video.dataset.wide;
     film.classList.toggle("tall", tall);
-    if (video.getAttribute("src") !== src) video.src = src;
+    if (video.getAttribute("src") === src) return;
+    video.src = src;
+    if (at) video.addEventListener("loadedmetadata", () => (video.currentTime = at), { once: true });
+  }
+  document.querySelector(".play").addEventListener("click", () => {
+    load(0);
     film.showModal();
     video.play().catch(() => {});
+  });
+  // Turning the phone swaps to the version that fits and carries on from the same moment.
+  sideways.addEventListener("change", () => {
+    if (!film.open) return;
+    const playing = !video.paused;
+    load(video.currentTime);
+    if (playing) video.play().catch(() => {});
+    // The page behind is laid out again, so keep the reader's place for when the video closes.
+    const back = () =>
+      document.querySelector(".play").scrollIntoView({ block: "center", behavior: "instant" });
+    back();
+    setTimeout(back, 400);
   });
   film.querySelector("button").addEventListener("click", () => film.close());
   film.addEventListener("click", (e) => e.target === film && film.close());
   film.addEventListener("close", () => video.pause());
+
+  // On phones the menu follows along: hidden while reading down, back on the first scroll up.
+  const nav = document.querySelector("nav"),
+    menu = document.querySelector(".menu");
+  let turn = scrollY;
+  function follow(y) {
+    if (!small()) return;
+    if (menu.open || y < 60) {
+      turn = y;
+      nav.classList.remove("away");
+    } else if (nav.classList.contains("away") ? y > turn : y < turn) turn = y;
+    else if (Math.abs(y - turn) > 12) {
+      nav.classList.toggle("away", y > turn);
+      turn = y;
+    }
+  }
+  document.addEventListener("click", (e) => {
+    if (small() && menu.open && !menu.contains(e.target)) menu.open = false;
+  });
 
   // One loop drives everything. Easing depends on elapsed time, so it feels the same at 60 and 120 Hz.
   let last = 0,
@@ -83,6 +125,7 @@
       k = still ? 1 : 1 - Math.exp(-dt / 90);
     last = now;
     const pose = place(y);
+    follow(y);
     if (!still && y + innerHeight > medalBox[0] - 100 && y < medalBox[0] + medalBox[1]) {
       const to =
         4.5 - 9 * Math.min(1, Math.max(0, (y + innerHeight - medalBox[0]) / (medalBox[1] + innerHeight)));
@@ -286,7 +329,8 @@
     const side = [2.45, -2.5, 2.5, -2.5, 2.5, 2.4],
       tilt = [0.36, 0.26, -0.22, 0.3, -0.2, -0.3],
       dist = [13, 14, 12.6, 13.6, 12.6, 12.6];
-    let ratio = Math.min(devicePixelRatio, 1.6),
+    const right = [2.45, 3.1, 3.1, 3.1, 3.1, 2.7];
+    let ratio = Math.min(devicePixelRatio, small() ? 2 : 1.6),
       p = null,
       q = 0,
       time = 0;
@@ -294,7 +338,7 @@
       R.setPixelRatio(ratio);
       R.setSize(W, H, false);
       C.aspect = W / H;
-      C.zoom = W > 860 ? Math.min(1, C.aspect / 1.6) : 1;
+      C.zoom = !upright() ? Math.min(1, C.aspect / 1.6) : 1;
       C.updateProjectionMatrix();
       if (p !== null && draw) draw([p, q], 1, 0);
     };
@@ -302,9 +346,9 @@
       p = p === null ? pose[0] : p + (pose[0] - p) * k;
       q = p === null ? pose[1] : q + (pose[1] - q) * k;
       if (!still && canvas.dataset.live) time += dt;
-      const phone = W <= 860,
+      const phone = upright(),
         y = -p * 4.6,
-        x = phone ? 0 : mix(side, q);
+        x = phone ? 0 : mix(sideways.matches ? right : side, q);
       G.rotation.y = 0.9 + p * 1.1 + ((time * time) / (time + 2500)) * 0.0001;
       C.position.set(-x, y + (phone ? -2.2 : 0), mix(dist, q) * (phone ? 1.25 : 1));
       C.rotation.z = mix(tilt, q);
@@ -335,7 +379,8 @@
       t = n;
     }
     frames.sort((a, b) => a - b);
-    if (frames[3] > 22) {
+    // Low Power Mode holds iPhones at 30 frames a second, which says nothing about their speed.
+    if (frames[3] > (small() ? 38 : 22)) {
       ratio = Math.max(0.8, ratio * (frames[3] > 34 ? 0.55 : 0.75));
     }
     draw = render;
@@ -344,6 +389,8 @@
     canvas.dataset.live = 1;
     setTimeout(() => document.getElementById("poster").remove(), 900);
   }
+  // Phones can drop the drawing surface while the browser is in the background. Start fresh when it comes back.
+  canvas.addEventListener("webglcontextrestored", () => small() && location.reload());
   const start = () =>
     sculpture().catch(() => {
       draw = null;
