@@ -1,508 +1,358 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	
-	<title>Piyus_Mohanty</title>
-	
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Piyus Mohanty, biological data scientist</title>
+    <meta
+      name="description"
+      content="Biological data scientist at Tempus AI in Chicago, building AI tools and models that scientists can trust with real biology."
+    />
+    <link rel="canonical" href="https://piyus22.github.io/" />
+    <meta name="theme-color" content="#c3d3ca" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Piyus Mohanty, biological data scientist" />
+    <meta
+      property="og:description"
+      content="Biological data scientist at Tempus AI in Chicago, building AI tools and models that scientists can trust with real biology."
+    />
+    <meta property="og:url" content="https://piyus22.github.io/" />
+    <meta property="og:image" content="https://piyus22.github.io/images/social.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Piyus Mohanty",
+        "jobTitle": "Biological data scientist",
+        "url": "https://piyus22.github.io/",
+        "worksFor": { "@type": "Organization", "name": "Tempus AI" },
+        "alumniOf": ["Georgia Institute of Technology", "Jaypee University of Information Technology"],
+        "sameAs": ["https://www.linkedin.com/in/piyus-mohanty/", "https://github.com/piyus22"]
+      }
+    </script>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a><canvas id="gl" aria-hidden="true"></canvas>
+    <nav>
+      <div class="w">
+        <b>Piyus Mohanty</b
+        ><span
+          ><a href="#about">About</a><a href="#work">Work</a><a href="#wins">Accomplishments</a
+          ><a href="#path">Experience</a><a href="#edu">Education</a><a href="#contact">Contact</a></span
+        >
+        <details class="menu">
+          <summary>Menu</summary>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#wins">Accomplishments</a></li>
+            <li><a href="#path">Experience</a></li>
+            <li><a href="#edu">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </details>
+      </div>
+    </nav>
+    <header class="hero">
+      <div class="w">
+        <div class="t">
+          <h1>Piyus Mohanty</h1>
+          <p>
+            Biological data scientist at Tempus AI. I build AI tools and models that scientists can trust with
+            real biology.
+          </p>
+          <a class="btn" href="#work">See my work</a><a href="#about">Meet me first</a>
+          <p class="note">
+            The letters on the helix are real. They are the opening of the human beta-globin gene, part of
+            hemoglobin, which carries the oxygen my research set out to measure.
+          </p>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="pl about" id="about">
+        <div class="w">
+          <img
+            src="images/piyus-manali.webp"
+            alt="Piyus Mohanty smiling in the snow in Manali, with the mountains behind"
+            width="664"
+            height="830"
+          />
+          <div>
+            <h2>Curious by nature, skeptical by training</h2>
+            <p class="lead">
+              I fell for the place where code meets biology, and I have been walking in that direction ever
+              since: from a university in the Himalayan foothills, to Georgia Tech, to Tempus AI in Chicago.
+            </p>
+            <p>
+              At Tempus I work in R&amp;D, building AI tools for scientists and helping decide whether a
+              promising new method is ready for the lab. I enjoy both halves of that job: making the thing,
+              then trying to prove it wrong.
+            </p>
+            <p>
+              The habit follows me into my own projects. I took apart a public diabetes benchmark, found two
+              columns quietly giving away the answers, and rebuilt it without them. I plant mistakes for my
+              own AI agents, just to see whether they own up.
+            </p>
+            <p>Biology is complicated enough. The tools we use to study it should at least be honest.</p>
+          </div>
+        </div>
+      </section>
+      <div id="work">
+        <section class="ch r">
+          <div class="w">
+            <div class="t">
+              <h2>KAIROS</h2>
+              <p>
+                An AI workbench for bioinformatics at Tempus. I designed it, lead its development, and won the
+                2026 Q3 Innovation Award for it.
+              </p>
+              <dl>
+                <dt>Role</dt>
+                <dd>Architect and lead developer</dd>
+              </dl>
+              <a class="go" href="#wins">See the award</a>
+            </div>
+          </div>
+        </section>
+        <section class="ch">
+          <div class="w">
+            <div class="t">
+              <h2>Hypoxemia without a blood draw</h2>
+              <p>
+                Measuring how badly lungs are struggling usually takes an arterial blood sample. We estimated
+                it from a fingertip sensor instead, across 5,319 COVID-19 hospital encounters, and it
+                predicted decline better than standard clinical scores.
+              </p>
+              <dl>
+                <dt>Role</dt>
+                <dd>Second author, Emory University</dd>
+                <dt>Built with</dt>
+                <dd>R, Python</dd>
+              </dl>
+              <a class="go" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9857543">Read the paper</a>
+            </div>
+          </div>
+        </section>
+        <section class="ch r">
+          <div class="w">
+            <div class="t">
+              <h2>SUGAR</h2>
+              <p>
+                A public 100,000-row diabetes benchmark had two lab columns that gave away the answers. I
+                rebuilt it without them, and six everyday questions still beat the standard ADA risk
+                questionnaire.
+              </p>
+              <dl>
+                <dt>Role</dt>
+                <dd>Personal project</dd>
+                <dt>Built with</dt>
+                <dd>Python, LightGBM, SHAP</dd>
+              </dl>
+              <a class="go" href="https://sugar-five-blond.vercel.app/">Open SUGAR</a>
+            </div>
+          </div>
+        </section>
+        <section class="ch">
+          <div class="w">
+            <div class="t">
+              <h2>Aevum Health</h2>
+              <p>
+                Lab reports are written for doctors. Aevum turns yours into plain biomarkers and trends, and
+                reads the document on your own device, so your health data can stay with you.
+              </p>
+              <dl>
+                <dt>Role</dt>
+                <dd>Personal project</dd>
+                <dt>Built with</dt>
+                <dd>React, TypeScript, WebLLM</dd>
+              </dl>
+              <a class="go" href="https://aevum.aevumhealth.workers.dev/">Open Aevum</a>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="pl">
+        <div class="w">
+          <h2>More projects</h2>
+          <div class="mo">
+            <div>
+              <b>Daily Agents</b>Fifteen scheduled AI agents, tested against planted mistakes and fact-checked
+              before anything is reported.
+            </div>
+            <div>
+              <b>eARDS</b>Real-time risk scores for acute respiratory distress syndrome at the Emory ICU.
+            </div>
+            <div>
+              <b>Exome analysis</b>Rare, likely pathogenic variants in a Gujarati community in Houston.
+            </div>
+            <div><b>EXPRED</b>Identifies expansin proteins from their sequence.</div>
+            <div><b>Listeria outbreaks</b>Genome assembly, annotation and comparison in one web server.</div>
+            <div>
+              <b>Human OncoBiome Database</b>Curated bacteria found in four human cancers.
+              <a class="" href="https://www.juit.ac.in/hcmd/home">Visit</a>
+            </div>
+            <div>
+              <b>ICU deterioration</b>Estimating which hospital patients are likely to need intensive care.
+            </div>
+            <div>
+              <b>NBBIA 2019</b>Website for a national bioinformatics and image analysis workshop.
+              <a href="https://juit.ac.in/nbbia_2019/">Visit</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="win" id="wins">
+        <div class="w">
+          <div>
+            <img
+              loading="lazy"
+              class="medal"
+              src="images/medal.webp"
+              alt="Gold medal from Jaypee University of Information Technology, engraved with Piyus Mohanty’s name and 2020"
+              width="635"
+              height="1100"
+            />
+          </div>
+          <div class="x">
+            <h2>Accomplishments</h2>
+            <div class="it">
+              <h3>Gold medal, B.Tech Bioinformatics</h3>
+              <p>Top 1% of the 2020 cohort at Jaypee University of Information Technology.</p>
+            </div>
+            <div class="it">
+              <h3>Tempus Innovation Award, Q3 2026</h3>
+              <div class="aw">
+                <img
+                  loading="lazy"
+                  class="face"
+                  src="images/portrait.webp"
+                  alt="Portrait of Piyus Mohanty"
+                  width="474"
+                  height="549"
+                />
+                <p style="margin: 0">For KAIROS, the AI workbench I designed and lead.</p>
+              </div>
+            </div>
+            <div class="it">
+              <h3>Two publications</h3>
+              <p>
+                <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9857543"
+                  >Overt and Occult Hypoxemia in Patients Hospitalized With COVID-19</a
+                >, Critical Care Explorations, 2023
+              </p>
+              <p>
+                <a href="https://www.sciencedirect.com/science/article/pii/B978032389824900015X"
+                  >Machine Learning in Translational Bioinformatics</a
+                >, book chapter, Elsevier, 2021
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="pl" id="path">
+        <div class="w">
+          <h2>Experience</h2>
+          <ul class="jb">
+            <li>
+              <time>2023 to now</time><span><b>R&amp;D Bioinformatics Analyst II</b>Tempus AI, Chicago</span>
+              <p>
+                Lead developer of KAIROS. I also build sequencing pipelines and help test whether new assays
+                are ready for the lab.
+              </p>
+            </li>
+            <li>
+              <time>2022</time><span><b>Bioinformatics Intern</b>Q2 Solutions</span>
+              <p>
+                Compared copy number algorithms for exome and genome sequencing, and explored separating
+                pooled single cell samples by their variants.
+              </p>
+            </li>
+            <li>
+              <time>2021 to 2022</time
+              ><span><b>Graduate Research Assistant</b>Emory University, Atlanta</span>
+              <p>
+                Built and validated machine learning models on hospital records, including the published
+                hypoxemia measure and a real-time ARDS predictor.
+              </p>
+            </li>
+            <li>
+              <time>2019</time><span><b>Research Intern</b>Delhi University South Campus</span>
+              <p>
+                Annotated the sequence and structure of iron metalloproteins to help find new drug targets.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="pl" id="edu" style="padding-top: 0">
+        <div class="w">
+          <h2>Education</h2>
+          <div class="ed">
+            <div>
+              <time>2022</time>
+              <h3>M.S. Bioinformatics</h3>
+              <p><b>Georgia Institute of Technology</b></p>
+              <p>
+                Computational genomics, machine learning in computational biology, experimental design and
+                statistics.
+              </p>
+            </div>
+            <div>
+              <time>2020</time>
+              <h3>B.Tech Bioinformatics</h3>
+              <p><b>Jaypee University of Information Technology</b></p>
+              <p>
+                Gold medal, top 1% of the cohort. Sequencing, systems biology, drug design, algorithms and
+                biostatistics.
+              </p>
+            </div>
+          </div>
+          <h2 style="margin-top: 120px">Skills</h2>
+          <div class="sk">
+            <div>
+              <b>AI and agents</b>LLM agents, RAG, tool calling, evaluation, LangChain, LiteLLM, Vertex AI
+            </div>
+            <div>
+              <b>Genomics</b>DNA and RNA sequencing, methylation, cell-free DNA, variant calling, copy number,
+              pharmacogenomics
+            </div>
+            <div>
+              <b>Machine learning</b>XGBoost, LightGBM, elastic net, random forest, SHAP, experimental design,
+              power analysis
+            </div>
+            <div>
+              <b>Engineering</b>Python, R, SQL, C, TypeScript, FastAPI, React, Nextflow, Snakemake, Docker,
+              GCP, AWS
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="end" id="contact">
+        <div class="w">
+          <div class="t">
+            <h2>Bring me a stubborn question</h2>
+            <p class="lead">
+              I am always glad to talk about biology, data, or a result that looks a little too good.
+            </p>
+            <p class="cx">
+              <a href="mailto:piyus22.pm@gmail.com">piyus22.pm@gmail.com</a
+              ><a href="https://www.linkedin.com/in/piyus-mohanty/">LinkedIn</a
+              ><a href="https://github.com/piyus22">GitHub</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
 
-
-
-  	<!-- Facebook and Twitter integration -->
-	<meta property="og:title" content=""/>
-	<meta property="og:image" content=""/>
-	<meta property="og:url" content=""/>
-	<meta property="og:site_name" content=""/>
-	<meta property="og:description" content=""/>
-	<meta name="twitter:title" content="" />
-	<meta name="twitter:image" content="" />
-	<meta name="twitter:url" content="" />
-	<meta name="twitter:card" content="" />
-
-	<link href="https://fonts.googleapis.com/css?family=Space+Mono" rel="stylesheet">
-	<link href="https://fonts.googleapis.com/css?family=Kaushan+Script" rel="stylesheet">
-	
-	<!-- Animate.css -->
-	<link rel="stylesheet" href="css/animate.css">
-	<!-- Icomoon Icon Fonts-->
-	<link rel="stylesheet" href="css/icomoon.css">
-	<!-- Bootstrap  -->
-	<link rel="stylesheet" href="css/bootstrap.css">
-
-	<!-- Theme style  -->
-	<link rel="stylesheet" href="css/style.css">
-	
-    <link rel="icon" href="images/port.png">
-    
-	<!-- Modernizr JS -->
-	<script src="js/modernizr-2.6.2.min.js"></script>
-	<!-- FOR IE9 below -->
-	<!--[if lt IE 9]>
-	<script src="js/respond.min.js"></script>
-	<![endif]-->
-
-	</head>
-	<body>
-	<link rel="icon" type="image/png" href="/port.png"/>
-		
-	<div class="fh5co-loader"></div>
-	
-	<div id="page">	
-	<header id="fh5co-header" class="fh5co-cover js-fullheight" role="banner" style="background-image:url(images/cover_bg_3.jpg);" data-stellar-background-ratio="0.5">
-		<div class="overlay"></div>
-		<div class="container">
-			<div class="row">
-				<div class="col-md-8 col-md-offset-2 text-center">
-					<div class="display-t js-fullheight">
-						<div class="display-tc js-fullheight animate-box" data-animate-effect="fadeIn">
-							<div class="profile-thumb" style="background: url(images/profile_pic.jpg);"></div>
-							<h1><span>Piyus Mohanty</span></h1>
-							<h3><span>Biological Data Scientist </span></h3>
-							<p>
-								<ul class="fh5co-social-icons">
-									<li><a href="#"><i class="icon-twitter2"></i></a></li>
-									<li><a href="https://www.linkedin.com/in/piyus-mohanty/"><i class="icon-linkedin2"></i></a></li>
-									<li><a href="https://github.com/piyus22"><i class="icon-github2"></i></a></li>
-								</ul>
-							</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</header>
-
-	<div id="fh5co-about" class="animate-box">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
-					<h2>About Me</h2>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-4">
-					<ul class="info">
-						<li><span class="first-block">Full Name:</span><span class="second-block">Piyus Mohanty</span></li>
-						<li><span class="first-block">Phone:</span><span class="second-block">+1 (470)-838-2429</span></li>
-						<li><span class="first-block">Email:</span><span class="second-block">piyus22.pm@gmail.com</span></li>
-						<li><span class="first-block">Website:</span><span class="second-block">https://piyus22.github.io/</span></li>
-					</ul>
-				</div>
-				<div class="col-md-8">
-					<h2>Hello There!</h2>
-					<p> I am Piyus Mohanty an aspiring Biological data scientist. I am currently based in Chicago and work at Tempus AI and I did my Master's degree in Bioinformatics from Georgia Tech.</p>
-        
-					<p>I have been in love with the application of Computer science in the field of Biology and every step I have taken is in that direction. I have had more than 5 years of experience in dealing with Biological datasets (Bioinformatics based, Biomedical based, Biostats based, etc).  I am well versed with Machine Learning as well as NGS based applications (WES, WGS). </p>
-                    <p>I am a part of R&D team at Tempus AI and within R&D I work in the domain of continuous improvements and exploration & feasibility of new technologies</p>    
-					<!-- <p>The two fascinating projects I am working on right now entail demultiplexing of pooled single cell samples based on variants and applying a machine learning-based technique for CNV identification. In addition to this, I have a book chapter on machine learning applications in translational bioinformatics that I published, and another project called <b>ePFR</b> (an improved hypoxemia detection measure which has high construct valididty and availability) is about to be published. </p> -->
-					<p>
-						<ul class="fh5co-social-icons">
-							<li><a href="https://github.com/piyus22"><i class="icon-github2"></i></a></li>
-							<li><a href="https://www.linkedin.com/in/piyus-mohanty/"><i class="icon-linkedin2"> </i></a></li>
-						</ul>
-					</p>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div id="fh5co-resume" style="background-color:#CDCDCD;" #class="fh5co-bg-dark" #class="fh5co-bg-color">
-		<div class="container">
-			<div class="row animate-box">
-				<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
-					<h2>My Resume</h2>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-12 col-md-offset-0">
-					<ul class="timeline">
-						<li class="timeline-heading text-center animate-box">
-							<div><h3>Work Experience</h3></div>
-						</li>
-						<li class="animate-box timeline-inverted">
-							<div class="timeline-badge"><i class="icon-suitcase"></i></div>
-							<div class="timeline-panel">
-								<div class="timeline-heading">
-									<h3 class="timeline-title">R&D Bioinformatics Analyst 2</h3>
-									<span  color="Black">Tempus Inc. - 2023 - Current</span>
-								</div>
-								<div class="timeline-body">
-									<p>The job entails using Statistics, Visualization and Machine Learning for troubleshooting, optimizing and checking the feasibility of Bioinformatics Assays.
-									</p>
-								</div>
-							</div>
-						</li>
-						<li class="animate-box timeline-unverted">
-							<div class="timeline-badge"><i class="icon-suitcase"></i></div>
-							<div class="timeline-panel">
-								<div class="timeline-heading">
-									<h3 class="timeline-title">Bioinformatics Intern</h3>
-									<span  color="Black">Q2 Solutions - 2022</span>
-								</div>
-								<div class="timeline-body">
-									<p>Project 1: CNV algorithm bakeoff: To evaluate CNV algorithms for WES and WGS.
-									  <br>Project 2: Explore the potential of variant-based demultiplexing of pooled single cell samples
-									</p>
-								</div>
-							</div>
-						</li>
-						<li class="timeline-inverted animate-box">
-							<div class="timeline-badge"><i class="icon-suitcase"></i></div>
-							<div class="timeline-panel">
-								<div class="timeline-heading">
-									<h3 class="timeline-title">Graduate Research Assistant</h3>
-									<span color="black">Emory University (Kamaleswaran Lab) - 2021 </span>
-								</div>
-								<div class="timeline-body">
-									<p>Project 1:Built several Deep Learning based models such as LSTM, Bi-LSTM for the prediction of onset of invasive Mechanical Ventilation. Trained these models on data obtained from the Emory ICU
-									  <br><br> Project 2: ePFR: To check the prediction ability of ePFR (feature) for prediction of hypoxemia for covid patients developed in collaboration with University of Virginia with multi center testing, Emory Hospital being one
-									</p>
-								</div>
-							</div>
-						</li>
-						<li class="animate-box timeline-unverted">
-							<div class="timeline-badge"><i class="icon-suitcase"></i></div>
-							<div class="timeline-panel">
-								<div class="timeline-heading">
-									<h3 class="timeline-title">ML Research Intern</h3>
-									<span color="black">Emory University(CTSA) - 2022</span>
-								</div>
-								<div class="timeline-body">
-									<p>Project 1: Deployment of the eARDS model. Prediction of ARDS using Real time ICU-data. Aim to predict the ARDS probability score for each patient in the hospital admitted
-									<br>
-									<br>
-									Project 2: Deterioration Project, Determine the probabilistic score for each patient admitted to go to ICU
-									</p>
-								</div>
-							</div>
-						</li>
-						<li class="timeline-inverted animate-box">
-							<div class="timeline-badge"><i class="icon-suitcase"></i></div>
-							<div class="timeline-panel">
-								<div class="timeline-heading">
-									<h3 class="timeline-title">Research Intern</h3>
-									<span color="black">Delhi University South Campus - 2019 </span>
-								</div>
-								<div class="timeline-body">
-									<p>Sequence and structural annotation of Iron metalloproteins, enables finding new drug targets and analysis of novel metalloproteins</p>
-								</div>
-							</div>
-						</li>
-						
-
-						<br>
-						<li class="timeline-heading text-center animate-box">
-							<div><h3>Education</h3></div>
-						</li>
-						<li class="animate-box timeline-unverted">
-							<div class="timeline-badge"><i class="icon-graduation-cap"></i></div>
-							<div class="timeline-panel">
-								<div class="timeline-heading">
-									<h3 class="timeline-title">MS Bioinformatics</h3>
-									<span color="black">Georgia Institute of Technology - 2021 - 2022</span>
-								</div>
-								<div class="timeline-body">
-									<p>Courses Taken- Advanced DBMS, Programming in Bioinformatics, Genomics, Computational Genomics, Experimental Design and Statistics, ML in Computational Biology, Data Science Seminar</p>
-								</div>
-							</div>
-						</li>
-						<li class="timeline-inverted animate-box">
-							<div class="timeline-badge"><i class="icon-graduation-cap"></i></div>
-							<div class="timeline-panel">
-								<div class="timeline-heading">
-									<h3 class="timeline-title">Bachelors Degree</h3>
-									<span color="black">Jaypee University of Information Technology-2016 - 2020</span>
-								</div>
-								<div class="timeline-body">
-									<p>Courses taken: ML in Bioinformatics, NGS, Computational Molecular Evolution, Computational Systems Biology, Data Mining and Data Warehousing, Advanced Algorithm in Bioinformatics, Programming in R, Computer Aided Drug Design, Structure Bioinformatics, Fundamentals of Algorithms, Biostats, Object Oriented Programming, Stats and Probability, Biological Computation, DBMS, Maths 1&2</p>
-								</div>
-							</div>
-						</li>
-				
-						<li class="animate-box timeline-unverted">
-							<div class="timeline-badge"><i class="icon-graduation-cap"></i></div>
-							<div class="timeline-panel">
-								<div class="timeline-heading">
-									<h3 class="timeline-title">Schooling</h3>
-									<span color="black">Delhi Public School Vadodara - 2004 - 2014</span>
-								</div>
-								<div class="timeline-body">
-									<p>Taken courses such as Biology, Maths, Physics, Chemistry along with several other courses</p>
-								</div>
-							</div>
-						</li>
-			    	</ul>
-				</div>
-			</div>
-		</div>
-	</div>
-	
-
-
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div id="fh5co-skills" class="animate-box">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
-					<h2>Technical Skills</h2>
-				</div>
-			</div>
-			<div class="row row-pb-md">
-			<div class="row">
-				<div class="col-md-3 col-sm-6 col-xs-12 text-center">
-					<a href="#" class="work" style="background-image: url(images/Python_logo.png);"></a>
-						<div class="desc">
-							<h3>Python</h3>
-							<span>Proficient in developing the backend softwares and web services using Flask and Django</span>
-						</div>
-					
-			</div>
-				<div class="col-md-3 col-sm-6 col-xs-12 text-center">
-					<a href="#" class="work" style="background-image: url(images/R_prog.jpeg);"></a>
-						<div class="desc">
-							<h3>R</h3>
-							<span>Experienced in using R for visualization purposes as well as using inbuilt R packages</span>
-						</div>
-					
-			</div>
-				<div class="col-md-3 col-sm-6 col-xs-12 text-center">
-					<a href="#" class="work" style="background-image: url(images/perl.jpeg);"></a>
-						<div class="desc">
-							<h3>Perl</h3>
-							<span>Intermediate in using Perl for data manipulation and leveraging it for regular expression</span>
-						</div>
-				</div>
-				<div class="col-md-3 col-sm-6 col-xs-12 text-center">
-					<a href="#" class="work" style="background-image: url(images/sql.png);"></a>
-						<div class="desc">
-							<h3>SQL</h3>
-							<span>Hands-on experience with multiple SQL databases. Have worked on document based and time series databases</span>
-						</div>
-				</div>
-				<div>
-				<br></br>
-				</div>
-				
-				<div class="col-md-3 col-sm-6 col-xs-12 text-center">
-					<a href="#" class="work" style="background-image: url(images/2.png);"></a>
-						<div class="desc">
-							<h3>Web Development</h3>
-							<span>Intermediate in using HTML, CSS, JS and other technologies for web development purposes </span>
-						</div>
-				</div>
-				<div class="col-md-3 col-sm-6 col-xs-12 text-center">
-					<a href="#" class="work" style="background-image: url(images/bash.png);"></a>
-						<div class="desc">
-							<h3>Bash Scripting</h3>
-							<span>Experienced with working with linux based systems with good command over terminal commands and shell scripting</span>
-						</div>
-				</div>
-				<div class="col-md-3 col-sm-6 col-xs-12 text-center">
-					<a href="#" class="work" style="background-image: url(images/C_language.png);"></a>
-						<div class="desc">
-							<h3>C based languages</h3>
-							<span>Familiar with C & C++ to perform trivial stuff</span>
-						</div>
-				</div>
-				<div class="col-md-3 col-sm-6 col-xs-12 text-center">
-					<a href="#" class="work" style="background-image: url(images/flask.jpeg);"></a>
-						<div class="desc">
-							<h3>Python-Flask</h3>
-							<span>Intermediate in using Python Flask for deployment of ML based applications</span>
-						</div>
-			
-				</div>
-				
-						
-				
-				
-			</div>
-		</div>
-	</div>
-
-	<div id="fh5co-work" class="fh5co-bg-dark">
-		<div class="container">
-			<div class="row animate-box">
-				<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
-					<h2>Computational Projects</h2>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-3 text-center col-padding animate-box">
-					<a href="http://expred.pythonanywhere.com/" class="work" style="background-image: url(images/expred50.png);">
-						<div class="desc">
-							<h3>EXPRED</h3>
-							<span>ML based web server for the identification of expansin proteins with sequence information as input</span>
-						</div>
-					</a>
-				</div>
-				<div class="col-md-3 text-center col-padding animate-box">
-					<a href="http://groupc.bioappgenome22.biosci.gatech.edu" class="work" style="background-image: url(images/cg.png);">
-						<div class="desc">
-							<h3>LM. Analysis </h3>
-							<span>NGS based webserver which will accomplish Genome Assembly, Prediction, functional annotation and Comparative Genomics of Listeria monocytogenes breakouts</span>
-						</div>
-					</a>
-				</div>
-				<div class="col-md-3 text-center col-padding animate-box">
-					<a href=" https://www.juit.ac.in/hcmd/home" class="work" style="background-image: url(images/HOBD.png);">
-						<div class="desc">
-							<h3>HOBD</h3>
-							<span>Web page and database for HOBD, which provides metagenomics information related to four different cancers - Breast, Colorectal, Oral and Liver</span>
-						</div>
-					</a>
-				</div>
-				<div class="col-md-3 text-center col-padding animate-box">
-					<a href="#" class="work" style="background-image: url(images/pfratio.png);">
-						<div class="desc">
-							<h3>ePFR</h3>
-							<span>To check the prediction ability of ePFR (feature) for prediction of hypoxemia for covid patients developed in collaboration with University of Virginia with multi center testing, Emory Hospital being one</span>
-						</div>
-					</a>
-				</div>
-				<div class="col-md-3 text-center col-padding animate-box">
-					<a href="#" class="work" style="background-image: url(images/ARDS.jpeg);">
-						<div class="desc">
-							<h3>eARDS</h3>
-							<span>Building a real-time web-server for the prediction of Acute Respiratory Distress Syndrome (ARDS). Tasked with ETL to model building (Machine Learning, Deep Learning based) followed by selection of best model for deployment for the use at Emory ICU</span>
-						</div>
-					</a>
-				</div>
-				<div class="col-md-3 text-center col-padding animate-box">
-					<a href="#" class="work" style="background-image: url(images/exome.png);">
-						<div class="desc">
-							<h3>Whole Exome analysis</h3>
-							<span>Using samtools, analyzed the whole exome of a Gujarati community in Houston, Texas, to find pathogenic variants. Further, rare non- synonymous mutations that are likely to be pathogenic were discovered, and information was collected on them</span>
-						</div>
-					</a>
-				</div>
-				<div class="col-md-3 text-center col-padding animate-box">
-					<a href="#" class="work" style="background-image: url(images/icu.jpeg);">
-						<div class="desc">
-							<h3>Deterioration Project</h3>
-							<span>Aim is to develop an alarm systems for prediction of onset of ICU in real time</span>
-						</div>
-					</a>
-				</div>
-				<div class="col-md-3 text-center col-padding animate-box">
-					<a href="https://juit.ac.in/nbbia_2019/" class="work" style="background-image: url(images/NBBIA.png);">
-						<div class="desc">
-							<h3>NBBIA 2019</h3>
-							<span>Designed webpage for Bioinformatics and Biomedical Image Analysis Conference held at Jaypee University of Information Technology</span>
-						</div>
-					</a>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div id="fh5co-blog" >
-		<div class="container">
-			<div class="row animate-box">
-				<div class="col-md-8 col-md-offset-2 text-center fh5co-heading">
-					<h2>Publications</h2>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-4">
-					<div class="fh5co-blog animate-box">
-						<a href="#" class="blog-bg" style="background-image: url(images/research1.png);"></a>
-						<div class="blog-text">
-							<span class="posted_on">March 2021</span>
-							<h3><a href="#">Machine learning in translational bioinformatics</a></h3>
-							<p>Paper details the use of ML in the translational bioinformatics field with brief discussion about applications and future prospects where it can be used</p>
-							<ul class="stuff">
-								<li><a href="https://www.sciencedirect.com/science/article/pii/B978032389824900015X">Read More<i class="icon-arrow-right22"></i></a></li>
-							</ul>
-						</div> 
-					</div>
-				</div>
-			
-	
-
-
-	<div id="fh5co-consult" >
-		<div class="video fh5co-video" style="background-image: url(images/cover_bg_1.jpg);">
-			<div class="overlay"></div>
-		</div>
-		<div class="choose animate-box">
-			<h2>Contact</h2>
-			<form action="#">
-				<div class="row form-group">
-					<div class="col-md-6">
-						<input type="text" id="fname" class="form-control" placeholder="Your firstname">
-					</div>
-				</div>
-				<div class="row form-group">
-					<div class="col-md-6">
-						<input type="text" id="lname" class="form-control" placeholder="Your lastname">
-					</div>
-				</div>
-
-				<div class="row form-group">
-					<div class="col-md-12">
-						<input type="text" id="email" class="form-control" placeholder="Your email address">
-					</div>
-				</div>
-
-				<div class="row form-group">
-					<div class="col-md-12">
-						<input type="text" id="subject" class="form-control" placeholder="Your subject of this message">
-					</div>
-				</div>
-
-				<div class="row form-group">
-					<div class="col-md-12">
-						<textarea name="message" id="message" cols="30" rows="10" class="form-control" placeholder="Say something about us"></textarea>
-					</div>
-				</div>
-				<div class="form-group">
-					<input type="submit" value="Send Message" class="btn btn-primary">
-				</div>
-
-			</form>	
-		</div>
-	</div>
-
-	<div id="map" class="fh5co-map"></div>
-	</div>
-	
-	<div id="fh5co-footer">
-		<div class="container">
-			<div class="row">
-				<div class="col-md-12">
-					<p><br>Designed by Piyus Mohanty</p>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div class="gototop js-top">
-		<a href="#" class="js-gotop"><i class="icon-arrow-up22"></i></a>
-	</div>
-	
-	<!-- jQuery -->
-	<script src="js/jquery.min.js"></script>
-	<!-- jQuery Easing -->
-	<script src="js/jquery.easing.1.3.js"></script>
-	<!-- Bootstrap -->
-	<script src="js/bootstrap.min.js"></script>
-	<!-- Waypoints -->
-	<script src="js/jquery.waypoints.min.js"></script>
-	<!-- Stellar Parallax -->
-	<script src="js/jquery.stellar.min.js"></script>
-	<!-- Easy PieChart -->
-	<script src="js/jquery.easypiechart.min.js"></script>
-	
-	
-	<!-- Main -->
-	<script src="js/main.js"></script>
-
-	</body>
+    <script src="js/vendor/three.min.js"></script>
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
+    <script src="js/vendor/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>
-
