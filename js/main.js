@@ -1,30 +1,94 @@
 (() => {
-  const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-  gsap.registerPlugin(ScrollTrigger);
-  if (!still && window.Lenis) {
-    const l = new Lenis({ autoRaf: false, anchors: true });
-    l.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((t) => l.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canvas = document.getElementById("gl");
+  const open = [...document.querySelectorAll(".hero, .ch, .end")];
+  const texts = open.map((e) => (e.matches(".ch") ? e.querySelector(".t") : null));
+  const win = document.querySelector(".win"),
+    medal = document.querySelector(".medal");
+  const ease = (v) => ((v = Math.min(1, Math.max(0, v))), v * v * (3 - 2 * v));
+  const mix = (a, p) => {
+    const i = Math.min(a.length - 2, Math.floor(p));
+    return a[i] + (a[i + 1] - a[i]) * (p - i);
+  };
+  const rest = (ms = 0) => new Promise((r) => setTimeout(r, ms));
+
+  // Page positions are measured once and again only when the layout changes, never while scrolling.
+  let W = 0,
+    H = 0,
+    mid = [],
+    box = [],
+    medalBox = [0, 1],
+    resizeCanvas = () => {};
+  function measure() {
+    const w = innerWidth,
+      h = canvas.clientHeight,
+      y = scrollY;
+    box = open.map((e) => {
+      const b = e.getBoundingClientRect();
+      return [b.top + y, b.bottom + y];
+    });
+    mid = box.map(([a, b]) => (a + b) / 2);
+    const m = win.getBoundingClientRect();
+    medalBox = [m.top + y, m.height];
+    if (w !== W || h !== H) {
+      W = w;
+      H = h;
+      resizeCanvas();
+    }
   }
-  if (!still)
-    gsap.fromTo(
-      ".medal",
-      { rotation: 5 },
-      {
-        rotation: -4,
-        ease: "none",
-        scrollTrigger: { trigger: ".win", start: "top bottom", end: "bottom top", scrub: 1.2 },
-      },
-    );
+  new ResizeObserver(measure).observe(document.body);
+  addEventListener("resize", measure);
+  measure();
+
+  // Each open section owns one pose. The helix crosses the page in the gap between two sections,
+  // while the text on one side has faded and the text on the other has not appeared yet.
+  function place(y) {
+    const c = y + innerHeight / 2;
+    let i = 1;
+    while (i < mid.length - 1 && mid[i] < c) i++;
+    const f = Math.min(1, Math.max(0, (c - mid[i - 1]) / (mid[i] - mid[i - 1])));
+    texts.forEach((t, k) => {
+      if (!t) return;
+      let o = 1;
+      if (W > 860 && k === i - 1 && texts[i]) o = 1 - ease((f - 0.2) / 0.16);
+      if (W > 860 && k === i && texts[i - 1]) o = ease((f - 0.64) / 0.16);
+      o = o.toFixed(3);
+      if (t.dataset.o !== o) t.style.opacity = t.dataset.o = o;
+    });
+    return [i - 1 + f, i - 1 + ease((f - 0.24) / 0.52)];
+  }
+
+  // One loop drives everything. Easing depends on elapsed time, so it feels the same at 60 and 120 Hz.
+  let last = 0,
+    swing = null,
+    draw = null;
+  function loop(now) {
+    const dt = Math.min(64, now - last),
+      y = scrollY,
+      k = still ? 1 : 1 - Math.exp(-dt / 90);
+    last = now;
+    const pose = place(y);
+    if (!still && y + innerHeight > medalBox[0] - 100 && y < medalBox[0] + medalBox[1]) {
+      const to =
+        4.5 - 9 * Math.min(1, Math.max(0, (y + innerHeight - medalBox[0]) / (medalBox[1] + innerHeight)));
+      swing = swing === null ? to : swing + (to - swing) * (1 - Math.exp(-dt / 220));
+      medal.style.transform = `rotate(${swing.toFixed(3)}deg)`;
+    }
+    if (draw && box.some(([a, b]) => a < y + H && b > y)) draw(pose, k, dt);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
   document
     .querySelectorAll(".menu a")
     .forEach((a) => a.addEventListener("click", () => (a.closest("details").open = false)));
 
-  function sculpture() {
-    const V = (x, y, z) => new THREE.Vector3(x, y, z),
-      R = new THREE.WebGLRenderer({ canvas: document.getElementById("gl"), antialias: true });
-    R.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  // The sculpture is built in small steps so the page stays responsive, and is shown only once it is ready.
+  async function sculpture() {
+    const font = document.fonts.load("74px Marcellus");
+    const V = (x, y, z) => new THREE.Vector3(x, y, z);
+    const R = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+    R.debug.checkShaderErrors = false; // lets the browser compile shaders in the background
     R.outputEncoding = THREE.sRGBEncoding;
     R.toneMapping = THREE.ACESFilmicToneMapping;
     R.toneMappingExposure = 1.08;
@@ -53,19 +117,21 @@
       ["#fff", 4, 1.2, 12, -9, 0, 5],
       ["#17302a", 0.6, 14, 5, 0, -9, 0],
     ]);
+    await rest();
     const warm = studio("#8a6a35", [
       ["#fff1d6", 7, 8, 4, -6, 8, 4],
       ["#ffd591", 4, 3, 10, 9, 2, 3],
       ["#fff", 3, 12, 2, 0, 2, 9],
       ["#3a2408", 1, 14, 6, 0, -8, 0],
     ]);
+    await rest();
     const sun = new THREE.DirectionalLight("#fff0dc", 1.75);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(1024, 1024);
     Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 9, bottom: -9, far: 40 });
     sun.shadow.bias = -0.0005;
     sun.shadow.normalBias = 0.03;
-    sun.shadow.radius = 5;
+    sun.shadow.radius = 3;
     S.add(sun, sun.target);
     // opening of the human HBB coding sequence, painted on both strands (second strand is its complement)
     const SEQ = "ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGC",
@@ -110,9 +176,10 @@
       envMap: warm,
       envMapIntensity: 1.1,
     });
+    const parts = []; // geometry, segments along the helix, indices per segment
     function strand(k) {
-      const n = 1100,
-        m = 24,
+      const n = 840,
+        m = 18,
         P = [],
         U = [],
         I = [],
@@ -134,7 +201,7 @@
           P.push(c * RAD + N.x * u + B.x * v, y + B.y * v, s * RAD + N.z * u + B.z * v);
           U.push(cf >= -0.001 ? (i / n) * 3 : 0.0005, cf >= -0.001 ? 0.5 + v : 0.97);
         }
-        if (i % 5 == 0)
+        if (i % 4 == 0)
           [0.5, -0.5].forEach((q, z) => E[z].push(V(c * RAD + B.x * q, y + B.y * q, s * RAD + B.z * q)));
       }
       for (let i = 0; i < n; i++)
@@ -162,8 +229,10 @@
       );
       M.castShadow = M.receiveShadow = true;
       G.add(M);
+      parts.push([g, n, m * 6]);
       for (const e of E) {
-        const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(e), 900, 0.042, 8), gold);
+        const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(e), 760, 0.042, 8), gold);
+        parts.push([t.geometry, 760, 8 * 6]);
         t.castShadow = true;
         G.add(t);
       }
@@ -186,80 +255,80 @@
     }
     inst.castShadow = inst.receiveShadow = true;
     G.add(inst);
-    const st = { p: 0 },
-      side = [2.45, -2.5, 2.5, -2.5, 2.5, 2.4],
-      tilt = [0.36, 0.26, -0.22, 0.3, -0.2, -0.3],
-      dist = [13, 14, 12.4, 13.6, 12.6, 12.6],
-      mix = (a, p) => {
-        const i = Math.min(a.length - 2, Math.floor(p)),
-          f = p - i,
-          s = f * f * (3 - 2 * f);
-        return a[i] + (a[i + 1] - a[i]) * s;
-      };
-    let W, H;
-    const size = () => {
-      W = innerWidth;
-      H = innerHeight;
+
+    await font;
+    await rest();
+    strand(0);
+    await rest();
+    strand(1);
+    await rest();
+
+    const side = [2.45, -2.5, 2.5, -2.5, 2.5, -2.5, 2.4],
+      tilt = [0.36, 0.26, -0.22, 0.3, -0.2, 0.28, -0.3],
+      dist = [13, 14, 12.6, 13.6, 12.6, 13.6, 12.6];
+    let ratio = Math.min(devicePixelRatio, 1.6),
+      p = null,
+      q = 0,
+      time = 0;
+    resizeCanvas = () => {
+      R.setPixelRatio(ratio);
       R.setSize(W, H, false);
       C.aspect = W / H;
+      C.zoom = W > 860 ? Math.min(1, C.aspect / 1.6) : 1;
       C.updateProjectionMatrix();
+      if (p !== null) draw([p, q], 1, 0);
     };
-    size();
-    addEventListener("resize", size);
-    const open = [...document.querySelectorAll(".hero,.ch,.end")];
-    function draw(t) {
-      if (
-        !open.some((e) => {
-          const b = e.getBoundingClientRect();
-          return b.top < H && b.bottom > 0;
-        })
-      )
-        return;
-      const p = (st.p += (target() - st.p) * (still ? 1 : 0.14)),
-        m = W < 860,
-        y = -p * 4.6;
-      G.rotation.y = 0.9 + p * 1.1 + (still ? 0 : t * 0.0001);
-      const x = m ? 0 : mix(side, p) * Math.min(1, C.aspect / 1.6);
-      C.position.set(-x, y + (m ? -2.2 : 0), mix(dist, p) * (m ? 1.25 : 1));
-      C.rotation.z = mix(tilt, p);
+    const render = (pose, k, dt) => {
+      p = p === null ? pose[0] : p + (pose[0] - p) * k;
+      q = p === null ? pose[1] : q + (pose[1] - q) * k;
+      if (!still && canvas.dataset.live) time += dt;
+      const phone = W <= 860,
+        y = -p * 4.6,
+        x = phone ? 0 : mix(side, q);
+      G.rotation.y = 0.9 + p * 1.1 + ((time * time) / (time + 2500)) * 0.0001;
+      C.position.set(-x, y + (phone ? -2.2 : 0), mix(dist, q) * (phone ? 1.25 : 1));
+      C.rotation.z = mix(tilt, q);
       sun.position.set(-x - 6, y + 7, 7);
       sun.target.position.set(0, y, 0);
-      R.render(S, C);
-    }
-    // Each open section owns one pose of the sculpture. Blend between the two nearest the screen centre.
-    const target = () => {
-      const y = open.map((e) => {
-        const b = e.getBoundingClientRect();
-        return b.top + b.height / 2 - H / 2;
-      });
-      if (y[0] >= 0) return 0;
-      for (let i = 1; i < y.length; i++) if (y[i] >= 0) return i - y[i] / (y[i] - y[i - 1]);
-      return y.length - 1;
-    };
-    // Lower the resolution once or twice if this device cannot keep up
-    let slow = 0,
-      ratio = Math.min(devicePixelRatio, 1.75);
-    const pace = (dt) => {
-      slow = dt > 34 && dt < 400 ? slow + 1 : Math.max(0, slow - 1);
-      if (slow > 50 && ratio > 0.8) {
-        ratio = Math.max(0.8, ratio * 0.7);
-        R.setPixelRatio(ratio);
-        size();
-        slow = 0;
+      // Draw only the stretch of helix near the screen.
+      for (const [geo, segments, size] of parts) {
+        const from = Math.max(0, Math.floor(((TOP - y - 10) / LEN) * segments)),
+          to = Math.min(segments, Math.ceil(((TOP - y + 10) / LEN) * segments));
+        geo.setDrawRange(from * size, (to - from) * size);
       }
+      R.render(S, C);
     };
-    document.fonts.load("74px Marcellus").finally(() => {
-      strand(0);
-      strand(1);
-      gsap.ticker.add((t, dt) => {
-        draw(t * 1000);
-        pace(dt);
-      });
+    resizeCanvas();
+    const first = place(scrollY);
+    p = first[0];
+    q = first[1];
+    R.compile(S, C);
+    await rest();
+    render(first, 1, 0);
+    // Pick the sharpness this device can hold before anyone sees the canvas, so it never changes on screen.
+    const frames = [];
+    for (let i = 0, t = performance.now(); i < 10; i++) {
+      await new Promise(requestAnimationFrame);
+      render(place(scrollY), 1, 0);
+      const n = performance.now();
+      if (i > 2) frames.push(n - t);
+      t = n;
+    }
+    frames.sort((a, b) => a - b);
+    if (frames[3] > 22) {
+      ratio = Math.max(0.8, ratio * (frames[3] > 34 ? 0.55 : 0.75));
+    }
+    draw = render;
+    resizeCanvas();
+    document.body.classList.add("ready");
+    canvas.dataset.live = 1;
+    setTimeout(() => document.getElementById("poster").remove(), 900);
+  }
+  const start = () =>
+    sculpture().catch(() => {
+      draw = null;
+      document.body.classList.remove("ready");
     });
-  }
-  try {
-    sculpture();
-  } catch (e) {
-    document.body.classList.add("no3d");
-  }
+  // Let the page and the still image paint first.
+  requestAnimationFrame(() => setTimeout(start, 30));
 })();

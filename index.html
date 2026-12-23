@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Piyus Mohanty, biological data scientist</title>
+    <title>Piyus Mohanty, AI for human health</title>
     <meta
       name="description"
-      content="Biological data scientist at Tempus AI in Chicago, building AI tools and models that scientists can trust with real biology."
+      content="I build AI for human health. Biological data scientist at Tempus AI in Chicago, working across agentic AI, data science and bioinformatics."
     />
     <link rel="canonical" href="https://piyus22.github.io/" />
     <meta name="theme-color" content="#c3d3ca" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Piyus Mohanty, biological data scientist" />
+    <meta property="og:title" content="Piyus Mohanty, AI for human health" />
     <meta
       property="og:description"
-      content="Biological data scientist at Tempus AI in Chicago, building AI tools and models that scientists can trust with real biology."
+      content="I build AI for human health. Biological data scientist at Tempus AI in Chicago, working across agentic AI, data science and bioinformatics."
     />
     <meta property="og:url" content="https://piyus22.github.io/" />
     <meta property="og:image" content="https://piyus22.github.io/images/social.jpg" />
@@ -28,15 +28,33 @@
         "url": "https://piyus22.github.io/",
         "worksFor": { "@type": "Organization", "name": "Tempus AI" },
         "alumniOf": ["Georgia Institute of Technology", "Jaypee University of Information Technology"],
+        "knowsAbout": ["AI in healthcare", "Agentic AI", "Data science", "Bioinformatics", "Genomics"],
         "sameAs": ["https://www.linkedin.com/in/piyus-mohanty/", "https://github.com/piyus22"]
       }
     </script>
     <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="image"
+      href="images/helix-wide.webp"
+      media="(min-width: 861px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="images/helix-tall.webp"
+      media="(max-width: 860px)"
+      fetchpriority="high"
+    />
+    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a><canvas id="gl" aria-hidden="true"></canvas>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="poster"></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
     <nav>
       <div class="w">
         <b>Piyus Mohanty</b
@@ -61,9 +79,9 @@
       <div class="w">
         <div class="t">
           <h1>Piyus Mohanty</h1>
-          <p>
-            Biological data scientist at Tempus AI. I build AI tools and models that scientists can trust with
-            real biology.
+          <p class="lead">
+            I build AI for human health. Biological data scientist at Tempus AI, working across agentic AI,
+            data science and bioinformatics.
           </p>
           <a class="btn" href="#work">See my work</a><a href="#about">Meet me first</a>
           <p class="note">
@@ -87,6 +105,7 @@
             <p class="lead">
               I fell for the place where code meets biology, and I have been walking in that direction ever
               since: from a university in the Himalayan foothills, to Georgia Tech, to Tempus AI in Chicago.
+              These days it leads to one question: how can AI make us healthier?
             </p>
             <p>
               At Tempus I work in R&amp;D, building AI tools for scientists and helping decide whether a
@@ -94,32 +113,48 @@
               then trying to prove it wrong.
             </p>
             <p>
-              The habit follows me into my own projects. I took apart a public diabetes benchmark, found two
-              columns quietly giving away the answers, and rebuilt it without them. I plant mistakes for my
-              own AI agents, just to see whether they own up.
+              The habit follows me home. My own projects tend to start with the same question: how might this
+              result be fooling me?
             </p>
-            <p>Biology is complicated enough. The tools we use to study it should at least be honest.</p>
+            <p>
+              Health is where a wrong answer costs the most. The AI we bring to it should at least be honest.
+            </p>
           </div>
         </div>
       </section>
       <div id="work">
-        <section class="ch r">
+        <section class="ch r" id="kairos">
           <div class="w">
             <div class="t">
               <h2>KAIROS</h2>
               <p>
-                An AI workbench for bioinformatics at Tempus. I designed it, lead its development, and won the
-                2026 Q3 Innovation Award for it.
+                Think of it as a careful colleague for bioinformatics at Tempus. AI agents do the heavy
+                lifting, and a scientist stays in charge.
               </p>
-              <dl>
-                <dt>Role</dt>
-                <dd>Architect and lead developer</dd>
-              </dl>
-              <a class="go" href="#wins">See the award</a>
+              <ol class="steps">
+                <li><b>Ask</b><span>A scientist brings a question and the data behind it.</span></li>
+                <li><b>Plan</b><span>Agents propose an analysis and write the code for it.</span></li>
+                <li><b>Approve</b><span>A person reviews the plan, then runs the code.</span></li>
+                <li><b>Prove</b><span>No result is reported unless the run behind it is on record.</span></li>
+              </ol>
+              <p class="s">I am its architect and lead developer.</p>
             </div>
           </div>
         </section>
-        <section class="ch">
+        <section class="ch" id="statement">
+          <div class="w">
+            <figure class="t">
+              <blockquote>
+                “Piyus has developed an AI platform that assists all of wetlab R&amp;D with experimental
+                analysis and bioinformatic analysis. This significantly increases the speed in which we can
+                complete our experiments and communicate findings to relevant stakeholders. This tool will be
+                used for years to come and has expanded the repertoire for wetlab R&amp;D.”
+              </blockquote>
+              <figcaption>Tempus, on KAIROS. <a href="#wins">Innovation Award, Q3 2026</a></figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="ch r" id="hypoxemia">
           <div class="w">
             <div class="t">
               <h2>Hypoxemia without a blood draw</h2>
@@ -138,7 +173,7 @@
             </div>
           </div>
         </section>
-        <section class="ch r">
+        <section class="ch" id="sugar">
           <div class="w">
             <div class="t">
               <h2>SUGAR</h2>
@@ -157,7 +192,7 @@
             </div>
           </div>
         </section>
-        <section class="ch">
+        <section class="ch r" id="aevum">
           <div class="w">
             <div class="t">
               <h2>Aevum Health</h2>
@@ -176,32 +211,42 @@
           </div>
         </section>
       </div>
-      <section class="pl">
+      <section class="pl" id="more">
         <div class="w">
           <h2>More projects</h2>
           <div class="mo">
             <div>
-              <b>Daily Agents</b>Fifteen scheduled AI agents, tested against planted mistakes and fact-checked
-              before anything is reported.
+              <h3>Daily Agents</h3>
+              <p>
+                Fifteen scheduled AI agents, tested against planted mistakes and fact-checked before anything
+                is reported.
+              </p>
             </div>
             <div>
-              <b>eARDS</b>Real-time risk scores for acute respiratory distress syndrome at the Emory ICU.
+              <h3>ICU early warning</h3>
+              <p>
+                Real-time risk scores built at Emory, for lung failure and for patients likely to need
+                intensive care.
+              </p>
             </div>
             <div>
-              <b>Exome analysis</b>Rare, likely pathogenic variants in a Gujarati community in Houston.
-            </div>
-            <div><b>EXPRED</b>Identifies expansin proteins from their sequence.</div>
-            <div><b>Listeria outbreaks</b>Genome assembly, annotation and comparison in one web server.</div>
-            <div>
-              <b>Human OncoBiome Database</b>Curated bacteria found in four human cancers.
-              <a class="" href="https://www.juit.ac.in/hcmd/home">Visit</a>
+              <h3>Exome analysis</h3>
+              <p>Rare, likely harmful variants in the exomes of a Gujarati community in Houston.</p>
             </div>
             <div>
-              <b>ICU deterioration</b>Estimating which hospital patients are likely to need intensive care.
+              <h3>Human OncoBiome Database</h3>
+              <p>
+                Curated bacteria found in four human cancers.
+                <a href="https://www.juit.ac.in/hcmd/home">Visit</a>
+              </p>
             </div>
             <div>
-              <b>NBBIA 2019</b>Website for a national bioinformatics and image analysis workshop.
-              <a href="https://juit.ac.in/nbbia_2019/">Visit</a>
+              <h3>Listeria outbreaks</h3>
+              <p>Genome assembly, annotation and comparison for outbreak strains, in one web server.</p>
+            </div>
+            <div>
+              <h3>EXPRED</h3>
+              <p>Machine learning that identifies expansin proteins from their sequence.</p>
             </div>
           </div>
         </div>
@@ -259,29 +304,44 @@
           <h2>Experience</h2>
           <ul class="jb">
             <li>
-              <time>2023 to now</time><span><b>R&amp;D Bioinformatics Analyst II</b>Tempus AI, Chicago</span>
+              <time>2023 to now</time>
+              <div>
+                <h3>R&amp;D Bioinformatics Analyst II</h3>
+                <p>Tempus AI, Chicago</p>
+              </div>
               <p>
-                Lead developer of KAIROS. I also build sequencing pipelines and help test whether new assays
-                are ready for the lab.
+                Lead developer of KAIROS. I also build sequencing pipelines, and use statistics and machine
+                learning to test whether new assays are ready for the lab.
               </p>
             </li>
             <li>
-              <time>2022</time><span><b>Bioinformatics Intern</b>Q2 Solutions</span>
+              <time>2022</time>
+              <div>
+                <h3>Bioinformatics Intern</h3>
+                <p>Q2 Solutions</p>
+              </div>
               <p>
                 Compared copy number algorithms for exome and genome sequencing, and explored separating
                 pooled single cell samples by their variants.
               </p>
             </li>
             <li>
-              <time>2021 to 2022</time
-              ><span><b>Graduate Research Assistant</b>Emory University, Atlanta</span>
+              <time>2021 to 2022</time>
+              <div>
+                <h3>Graduate Research Assistant</h3>
+                <p>Emory University, Atlanta</p>
+              </div>
               <p>
                 Built and validated machine learning models on hospital records, including the published
                 hypoxemia measure and a real-time ARDS predictor.
               </p>
             </li>
             <li>
-              <time>2019</time><span><b>Research Intern</b>Delhi University South Campus</span>
+              <time>2019</time>
+              <div>
+                <h3>Research Intern</h3>
+                <p>Delhi University South Campus</p>
+              </div>
               <p>
                 Annotated the sequence and structure of iron metalloproteins to help find new drug targets.
               </p>
@@ -306,28 +366,29 @@
               <time>2020</time>
               <h3>B.Tech Bioinformatics</h3>
               <p><b>Jaypee University of Information Technology</b></p>
-              <p>
-                Gold medal, top 1% of the cohort. Sequencing, systems biology, drug design, algorithms and
-                biostatistics.
-              </p>
+              <p>Sequencing, systems biology, drug design, algorithms and biostatistics.</p>
             </div>
           </div>
-          <h2 style="margin-top: 120px">Skills</h2>
+          <h2 class="gap">Skills</h2>
           <div class="sk">
             <div>
-              <b>AI and agents</b>LLM agents, RAG, tool calling, evaluation, LangChain, LiteLLM, Vertex AI
+              <h3>Agentic AI</h3>
+              <p>LLM agents, RAG, tool calling, agent evaluation, LangChain, LiteLLM, Vertex AI</p>
             </div>
             <div>
-              <b>Genomics</b>DNA and RNA sequencing, methylation, cell-free DNA, variant calling, copy number,
-              pharmacogenomics
+              <h3>Data science</h3>
+              <p>Statistics, experimental design, power analysis, XGBoost, LightGBM, random forest, SHAP</p>
             </div>
             <div>
-              <b>Machine learning</b>XGBoost, LightGBM, elastic net, random forest, SHAP, experimental design,
-              power analysis
+              <h3>Bioinformatics</h3>
+              <p>
+                DNA and RNA sequencing, methylation, cell-free DNA, variant calling, copy number,
+                pharmacogenomics
+              </p>
             </div>
             <div>
-              <b>Engineering</b>Python, R, SQL, C, TypeScript, FastAPI, React, Nextflow, Snakemake, Docker,
-              GCP, AWS
+              <h3>Engineering</h3>
+              <p>Python, R, SQL, C, TypeScript, FastAPI, React, Nextflow, Snakemake, Docker, GCP, AWS</p>
             </div>
           </div>
         </div>
@@ -337,7 +398,8 @@
           <div class="t">
             <h2>Bring me a stubborn question</h2>
             <p class="lead">
-              I am always glad to talk about biology, data, or a result that looks a little too good.
+              I am always glad to talk about AI in health, biological data, or a result that looks a little
+              too good.
             </p>
             <p class="cx">
               <a href="mailto:piyus22.pm@gmail.com">piyus22.pm@gmail.com</a
@@ -349,10 +411,7 @@
       </section>
     </main>
 
-    <script src="js/vendor/three.min.js"></script>
-    <script src="js/vendor/gsap.min.js"></script>
-    <script src="js/vendor/ScrollTrigger.min.js"></script>
-    <script src="js/vendor/lenis.min.js"></script>
-    <script src="js/main.js"></script>
+    <script defer src="js/vendor/three.min.js"></script>
+    <script defer src="js/main.js"></script>
   </body>
 </html>
