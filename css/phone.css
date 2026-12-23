@@ -33,11 +33,35 @@ summary {
   bottom: -90px;
   background: linear-gradient(#c3d3ca00, var(--bg) 70px, var(--bg) calc(100% - 90px), #c3d3ca00);
 }
-h1 {
-  line-height: 1.06;
-}
 .film video {
   outline: none;
+}
+
+/* Paragraphs run edge to edge, and hyphens keep the gaps between words small. Short lines are evened out instead. */
+.lead,
+.sk p,
+.about p:not(.creed),
+.ch p,
+.mo p,
+.jb li > p,
+blockquote {
+  text-align: justify;
+  text-wrap: wrap;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 3;
+  hyphenate-limit-chars: 6 3 3;
+}
+.it > p,
+.ed p,
+.steps span,
+.ch dd {
+  text-wrap: balance;
+}
+.aw blockquote {
+  padding-left: 18px;
+  text-wrap: pretty;
 }
 
 /* The menu steps aside while you read on and returns as soon as you scroll back. */
@@ -89,7 +113,7 @@ nav b {
 
 /* Name, sentence and button all fit on the first screen, whatever the phone. */
 .hero {
-  padding-top: clamp(170px, 100svh - 420px, 52svh);
+  padding-top: clamp(170px, 100svh - 436px, 52svh);
 }
 .hero .lead {
   margin: 20px 0 24px;
@@ -129,23 +153,6 @@ nav b {
   border-top: 1px solid #cfc7b6;
 }
 
-@media (max-width: 560px) {
-  .aw {
-    grid-template-columns: 112px 1fr;
-    gap: 18px 20px;
-    align-items: center;
-  }
-  .aw div {
-    display: contents;
-  }
-  .aw .face {
-    width: 112px;
-  }
-  .aw blockquote {
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-}
 @media (max-width: 350px) {
   .hero .lead {
     font-size: 18px;
@@ -188,9 +195,6 @@ nav b {
   .hero .lead {
     font-size: 17px;
     margin: 14px 0 18px;
-  }
-  .note {
-    display: none;
   }
   .hero .t,
   .ch .t,
