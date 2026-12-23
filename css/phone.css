@@ -98,13 +98,16 @@ nav b {
 
 /* Name, sentence and button all fit on the first screen, whatever the phone. */
 .hero {
-  padding-top: clamp(170px, 100svh - 436px, 52svh);
+  padding-top: clamp(170px, 100svh - 494px, 52svh);
 }
 .hero .lead {
   margin: 20px 0 24px;
 }
 .btn {
   margin-right: 22px;
+}
+.proof {
+  margin-top: 14px;
 }
 .hero a:not(.btn) {
   display: inline-block;
