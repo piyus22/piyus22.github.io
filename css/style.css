@@ -249,6 +249,13 @@ nav a {
 .end .t {
   width: min(560px, 100%);
 }
+/* In narrow windows the text keeps clear of the helix */
+@media (min-width: 861px) and (max-width: 1160px) {
+  .hero .t,
+  .end .t {
+    width: 47vw;
+  }
+}
 .hero .lead {
   margin: 26px 0 30px;
 }
