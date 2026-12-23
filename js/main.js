@@ -115,6 +115,25 @@
     if (small() && menu.open && !menu.contains(e.target)) menu.open = false;
   });
 
+  // Copies the address for people without a mail app. The icon turns into a tick, and screen readers hear it.
+  const copy = document.querySelector(".mail button"),
+    said = document.querySelector(".said");
+  let tick;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.querySelector(".mail b").textContent);
+      copy.classList.add("ok");
+      said.textContent = "Email address copied";
+      clearTimeout(tick);
+      tick = setTimeout(() => {
+        copy.classList.remove("ok");
+        said.textContent = "";
+      }, 2000);
+    } catch {
+      location.href = document.querySelector(".mail a").href;
+    }
+  });
+
   // One loop drives everything. Easing depends on elapsed time, so it feels the same at 60 and 120 Hz.
   let last = 0,
     swing = null,

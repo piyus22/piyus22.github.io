@@ -109,6 +109,22 @@ time {
 .s {
   font-size: var(--small);
 }
+/* Paragraphs run edge to edge, and hyphens keep the gaps between words small */
+.lead,
+.about p:not(.creed),
+.ch p,
+.mo p,
+.sk p,
+.jb li > p,
+blockquote {
+  text-align: justify;
+  text-wrap: wrap;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 3;
+  hyphenate-limit-chars: 6 3 3;
+}
 .nb {
   white-space: nowrap;
 }
@@ -363,8 +379,8 @@ blockquote {
   gap: 48px;
 }
 .sk {
-  grid-template-columns: repeat(4, 1fr);
-  gap: 40px;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 72px;
 }
 .mo p,
 .sk p {
@@ -376,6 +392,9 @@ blockquote {
   gap: 40px;
   padding: 32px 0;
   border-top: 1px solid #cfc7b6;
+}
+.cv {
+  margin-top: 6px;
 }
 .jb h3 + p {
   margin-top: 6px;
@@ -434,11 +453,146 @@ blockquote {
 .end .lead {
   margin-top: 22px;
 }
-.cx {
+/* Contact: a gilded porcelain plate for the email address, and a matching medallion for each link */
+.mail,
+.cx i {
+  background: #fff;
+  border: 1px solid var(--rule);
+  box-shadow:
+    inset 0 0 0 4px #fff,
+    inset 0 0 0 5px var(--rule),
+    0 14px 26px -16px #14302a80;
+}
+.mail {
+  display: flex;
+  align-items: center;
+  width: min(500px, 100%);
+  height: 68px;
+  margin-top: 34px;
+  padding: 0 12px 0 0;
+  border-radius: 99px;
+}
+.mail a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding-left: 26px;
+  border-radius: 99px;
+  text-decoration: none;
+}
+.mail b {
+  font: 400 var(--lead)/1 var(--serif);
+}
+.end svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+.end .line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mail a svg {
+  color: var(--gold);
+}
+.mail button {
   display: grid;
-  gap: 10px;
-  margin-top: 30px;
-  font-size: var(--lead);
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.mail button svg {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.mail button svg + svg,
+.mail .ok svg:first-child {
+  opacity: 0;
+  transform: scale(0.7);
+}
+.mail .ok svg + svg {
+  opacity: 1;
+  transform: none;
+}
+.said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.cx {
+  display: flex;
+  justify-content: space-between;
+  width: min(500px, 100%);
+  margin-top: 28px;
+}
+.cx a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cx i {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+.cx svg {
+  width: 22px;
+  height: 22px;
+}
+.cx i,
+.mail {
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.cx svg {
+  transition: color 0.2s ease;
+}
+.cx a:active i,
+.mail button:active {
+  transform: scale(0.95);
+}
+.mail a:focus-visible,
+.mail button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cx a:hover i {
+    transform: translateY(-3px);
+  }
+  .cx a:hover:active i {
+    transform: scale(0.95);
+  }
+  .cx a:hover svg {
+    color: var(--gold);
+  }
+  .mail button:hover {
+    background: var(--paper);
+  }
 }
 
 .aw {
@@ -518,6 +672,10 @@ blockquote {
 }
 /* Wide but short windows, such as a laptop browser with toolbars */
 @media (min-width: 861px) {
+  .sk p {
+    -webkit-hyphens: manual;
+    hyphens: manual;
+  }
   .hero {
     padding: 84px 0 28px;
   }

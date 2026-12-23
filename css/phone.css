@@ -37,22 +37,7 @@ summary {
   outline: none;
 }
 
-/* Paragraphs run edge to edge, and hyphens keep the gaps between words small. Short lines are evened out instead. */
-.lead,
-.sk p,
-.about p:not(.creed),
-.ch p,
-.mo p,
-.jb li > p,
-blockquote {
-  text-align: justify;
-  text-wrap: wrap;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-  -webkit-hyphenate-limit-before: 3;
-  -webkit-hyphenate-limit-after: 3;
-  hyphenate-limit-chars: 6 3 3;
-}
+/* Short lines are evened out. The award quote stays left-aligned, because its column is narrow. */
 .it > p,
 .ed p,
 .steps span,
@@ -61,7 +46,7 @@ blockquote {
 }
 .aw blockquote {
   padding-left: 18px;
-  text-wrap: pretty;
+  text-align: left;
 }
 
 /* The menu steps aside while you read on and returns as soon as you scroll back. */
@@ -132,13 +117,28 @@ nav b {
 .it a {
   padding-block: 11px;
 }
+.mail {
+  margin-top: 26px;
+  height: 64px;
+}
+.mail a {
+  gap: 12px;
+  padding-left: 22px;
+}
+.mail b {
+  font-size: 20px;
+}
 .cx {
-  gap: 0;
-  margin-top: 22px;
-  justify-items: start;
+  margin-top: 24px;
+  padding: 0 10px;
 }
 .cx a {
-  padding: 8px 0;
+  flex-direction: column;
+  gap: 8px;
+}
+.cx i {
+  width: 60px;
+  height: 60px;
 }
 .about img {
   max-width: 420px;
@@ -153,7 +153,25 @@ nav b {
   border-top: 1px solid #cfc7b6;
 }
 
+@media (max-width: 374px) {
+  .mail {
+    padding-right: 8px;
+  }
+  .mail a {
+    gap: 8px;
+    padding-left: 16px;
+  }
+  .mail b {
+    font-size: 17px;
+  }
+}
 @media (max-width: 350px) {
+  .mail b {
+    font-size: 16px;
+  }
+  .mail button {
+    width: 40px;
+  }
   .hero .lead {
     font-size: 18px;
     margin: 14px 0 18px;
