@@ -717,3 +717,9 @@ blockquote {
     grid-template-columns: 1fr;
   }
 }
+.film.tall {
+  width: min(92vw, 44svh);
+}
+.film.tall video {
+  aspect-ratio: 9/16;
+}

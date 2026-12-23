@@ -62,6 +62,10 @@
   const film = document.querySelector(".film"),
     video = film.querySelector("video");
   document.querySelector(".play").addEventListener("click", () => {
+    const tall = W <= 860 && innerHeight > innerWidth,
+      src = tall ? video.dataset.tall : video.dataset.wide;
+    film.classList.toggle("tall", tall);
+    if (video.getAttribute("src") !== src) video.src = src;
     film.showModal();
     video.play().catch(() => {});
   });
@@ -292,7 +296,7 @@
       C.aspect = W / H;
       C.zoom = W > 860 ? Math.min(1, C.aspect / 1.6) : 1;
       C.updateProjectionMatrix();
-      if (p !== null) draw([p, q], 1, 0);
+      if (p !== null && draw) draw([p, q], 1, 0);
     };
     const render = (pose, k, dt) => {
       p = p === null ? pose[0] : p + (pose[0] - p) * k;
