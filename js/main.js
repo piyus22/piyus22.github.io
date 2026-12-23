@@ -58,6 +58,17 @@
     return [i - 1 + f, i - 1 + ease((f - 0.24) / 0.52)];
   }
 
+  // The launch video loads only when someone asks for it, and the helix rests while it plays.
+  const film = document.querySelector(".film"),
+    video = film.querySelector("video");
+  document.querySelector(".play").addEventListener("click", () => {
+    film.showModal();
+    video.play().catch(() => {});
+  });
+  film.querySelector("button").addEventListener("click", () => film.close());
+  film.addEventListener("click", (e) => e.target === film && film.close());
+  film.addEventListener("close", () => video.pause());
+
   // One loop drives everything. Easing depends on elapsed time, so it feels the same at 60 and 120 Hz.
   let last = 0,
     swing = null,
@@ -74,7 +85,7 @@
       swing = swing === null ? to : swing + (to - swing) * (1 - Math.exp(-dt / 220));
       medal.style.transform = `rotate(${swing.toFixed(3)}deg)`;
     }
-    if (draw && box.some(([a, b]) => a < y + H && b > y)) draw(pose, k, dt);
+    if (draw && !film.open && box.some(([a, b]) => a < y + H && b > y)) draw(pose, k, dt);
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
@@ -87,7 +98,12 @@
   async function sculpture() {
     const font = document.fonts.load("74px Marcellus");
     const V = (x, y, z) => new THREE.Vector3(x, y, z);
-    const R = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+    const R = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: "high-performance",
+    });
     R.debug.checkShaderErrors = false; // lets the browser compile shaders in the background
     R.outputEncoding = THREE.sRGBEncoding;
     R.toneMapping = THREE.ACESFilmicToneMapping;
@@ -263,9 +279,9 @@
     strand(1);
     await rest();
 
-    const side = [2.45, -2.5, 2.5, -2.5, 2.5, -2.5, 2.4],
-      tilt = [0.36, 0.26, -0.22, 0.3, -0.2, 0.28, -0.3],
-      dist = [13, 14, 12.6, 13.6, 12.6, 13.6, 12.6];
+    const side = [2.45, -2.5, 2.5, -2.5, 2.5, 2.4],
+      tilt = [0.36, 0.26, -0.22, 0.3, -0.2, -0.3],
+      dist = [13, 14, 12.6, 13.6, 12.6, 12.6];
     let ratio = Math.min(devicePixelRatio, 1.6),
       p = null,
       q = 0,

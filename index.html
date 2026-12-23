@@ -102,22 +102,25 @@
           />
           <div>
             <h2>Curious by nature, skeptical by training</h2>
-            <p class="lead">
-              I fell for the place where code meets biology, and I have been walking in that direction ever
-              since: from a university in the Himalayan foothills, to Georgia Tech, to Tempus AI in Chicago.
-              These days it leads to one question: how can AI make us healthier?
+            <p>
+              We live in an extraordinary time. A person with a hard biological question can now work
+              alongside a machine that reads, codes and searches faster than any of us. I want to put that
+              power to work on the problems that decide how long and how well we live.
             </p>
             <p>
-              At Tempus I work in R&amp;D, building AI tools for scientists and helping decide whether a
-              promising new method is ready for the lab. I enjoy both halves of that job: making the thing,
-              then trying to prove it wrong.
+              I fell for the place where code meets biology at a university in the Himalayan foothills, and
+              followed it to Georgia Tech, then to Tempus AI in Chicago. There I build AI tools for scientists
+              and help decide which new methods are ready for the lab.
             </p>
             <p>
-              The habit follows me home. My own projects tend to start with the same question: how might this
-              result be fooling me?
+              The work has taught me what AI is good at, and how confidently it can be wrong. So I build
+              partnerships. People bring the judgment, the context and the doubt. AI brings the speed and the
+              stamina.
             </p>
+            <p class="creed">Human proposes, AI delivers, human verifies.</p>
             <p>
-              Health is where a wrong answer costs the most. The AI we bring to it should at least be honest.
+              In this era, asking the right question is the real skill. Stay curious enough to ask it, and
+              vigilant enough to check the answer.
             </p>
           </div>
         </div>
@@ -137,24 +140,15 @@
                 <li><b>Approve</b><span>A person reviews the plan, then runs the code.</span></li>
                 <li><b>Prove</b><span>No result is reported unless the run behind it is on record.</span></li>
               </ol>
-              <p class="s">I am its architect and lead developer.</p>
+              <p>
+                I designed it and lead its development. It ships like any serious product: every release is
+                versioned and tested, and updates go out steadily, some of them shaped by the scientists who
+                use it.
+              </p>
             </div>
           </div>
         </section>
-        <section class="ch" id="statement">
-          <div class="w">
-            <figure class="t">
-              <blockquote>
-                “Piyus has developed an AI platform that assists all of wetlab R&amp;D with experimental
-                analysis and bioinformatic analysis. This significantly increases the speed in which we can
-                complete our experiments and communicate findings to relevant stakeholders. This tool will be
-                used for years to come and has expanded the repertoire for wetlab R&amp;D.”
-              </blockquote>
-              <figcaption>Tempus, on KAIROS. <a href="#wins">Innovation Award, Q3 2026</a></figcaption>
-            </figure>
-          </div>
-        </section>
-        <section class="ch r" id="hypoxemia">
+        <section class="ch" id="hypoxemia">
           <div class="w">
             <div class="t">
               <h2>Hypoxemia without a blood draw</h2>
@@ -173,7 +167,7 @@
             </div>
           </div>
         </section>
-        <section class="ch" id="sugar">
+        <section class="ch r" id="sugar">
           <div class="w">
             <div class="t">
               <h2>SUGAR</h2>
@@ -192,7 +186,7 @@
             </div>
           </div>
         </section>
-        <section class="ch r" id="aevum">
+        <section class="ch" id="aevum">
           <div class="w">
             <div class="t">
               <h2>Aevum Health</h2>
@@ -200,12 +194,11 @@
                 Lab reports are written for doctors. Aevum turns yours into plain biomarkers and trends, and
                 reads the document on your own device, so your health data can stay with you.
               </p>
-              <dl>
-                <dt>Role</dt>
-                <dd>Personal project</dd>
-                <dt>Built with</dt>
-                <dd>React, TypeScript, WebLLM</dd>
-              </dl>
+              <button class="play" type="button" aria-haspopup="dialog">
+                <img loading="lazy" src="images/aevum-poster.webp" alt="" width="1000" height="563" /><span
+                  >Watch the launch video</span
+                >
+              </button>
               <a class="go" href="https://aevum.aevumhealth.workers.dev/">Open Aevum</a>
             </div>
           </div>
@@ -271,7 +264,7 @@
             </div>
             <div class="it">
               <h3>Tempus Innovation Award, Q3 2026</h3>
-              <div class="aw">
+              <figure class="aw">
                 <img
                   loading="lazy"
                   class="face"
@@ -280,8 +273,16 @@
                   width="474"
                   height="549"
                 />
-                <p style="margin: 0">For KAIROS, the AI workbench I designed and lead.</p>
-              </div>
+                <div>
+                  <p>For KAIROS, the AI workbench I designed and lead. In the words of the award:</p>
+                  <blockquote>
+                    “Piyus has developed an AI platform that assists all of wetlab R&amp;D with experimental
+                    analysis and bioinformatic analysis. This significantly increases the speed in which we
+                    can complete our experiments and communicate findings to relevant stakeholders. This tool
+                    will be used for years to come and has expanded the repertoire for wetlab R&amp;D.”
+                  </blockquote>
+                </div>
+              </figure>
             </div>
             <div class="it">
               <h3>Two publications</h3>
@@ -410,6 +411,16 @@
         </div>
       </section>
     </main>
+    <dialog class="film" aria-label="Aevum Health launch video">
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster="images/aevum-poster.webp"
+        src="video/aevum-launch.mp4"
+      ></video
+      ><button type="button">Close</button>
+    </dialog>
 
     <script defer src="js/vendor/three.min.js"></script>
     <script defer src="js/main.js"></script>
