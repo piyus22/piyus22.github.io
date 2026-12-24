@@ -38,7 +38,14 @@
       rel="preload"
       as="image"
       href="images/helix-wide.webp"
-      media="(min-width: 861px), (max-height: 500px)"
+      media="(min-width: 861px) and (min-aspect-ratio: 8/5), (max-height: 500px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="images/helix-mid.webp"
+      media="(min-width: 861px) and (max-aspect-ratio: 1599/1000) and (min-height: 501px)"
       fetchpriority="high"
     />
     <link

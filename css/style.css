@@ -160,9 +160,10 @@ blockquote {
 .ready #gl {
   opacity: 1;
 }
-@media (max-aspect-ratio: 8/5) {
+/* Squarer windows see more of the helix above and below, so they get a taller still. */
+@media (max-aspect-ratio: 1599/1000) {
   #poster {
-    background-size: auto 62.5vw;
+    background: url(../images/helix-mid.webp) 50% 50% / 100% auto no-repeat;
   }
 }
 main,
