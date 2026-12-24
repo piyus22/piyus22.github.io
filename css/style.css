@@ -262,8 +262,7 @@ nav a {
 .proof {
   margin-top: 30px;
   font-size: var(--small);
-  line-height: 1.5;
-  text-wrap: balance;
+  line-height: 1.6;
 }
 .btn {
   display: inline-block;
