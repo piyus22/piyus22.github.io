@@ -192,10 +192,11 @@ nav a {
 .menu summary {
   list-style: none;
   cursor: pointer;
-  background: var(--ink);
-  color: #fff;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
   border-radius: 99px;
-  padding: 9px 20px;
+  padding: 8px 19px;
 }
 .menu summary::-webkit-details-marker {
   display: none;
@@ -683,6 +684,7 @@ blockquote {
     filter 0.2s ease;
 }
 .btn,
+.menu summary,
 .mail,
 .cx i {
   border: 1px solid var(--rule);

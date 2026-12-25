@@ -84,12 +84,7 @@ nav b {
   pointer-events: auto;
 }
 .menu summary {
-  --rim: inset 0 0 0 4px #fff, inset 0 0 0 5px var(--rule);
   padding: 9px 21px;
-  border: 1px solid var(--rule);
-  background: #fff;
-  color: var(--ink);
-  font-weight: 600;
 }
 .menu ul {
   width: 230px;
