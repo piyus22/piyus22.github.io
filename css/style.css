@@ -273,7 +273,12 @@ nav a {
   padding: 14px 26px;
   text-decoration: none;
   font-weight: 600;
-  margin-right: 26px;
+  margin-right: 16px;
+}
+.btn.alt {
+  background: #fff;
+  color: var(--ink);
+  margin-right: 0;
 }
 .ch {
   min-height: 130vh;
@@ -467,11 +472,6 @@ blockquote {
 .mail,
 .cx i {
   background: #fff;
-  border: 1px solid var(--rule);
-  box-shadow:
-    inset 0 0 0 4px #fff,
-    inset 0 0 0 5px var(--rule),
-    0 14px 26px -16px #14302a80;
 }
 .mail {
   display: flex;
@@ -524,7 +524,7 @@ blockquote {
   cursor: pointer;
   transition:
     background-color 0.2s ease,
-    transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+    transform 0.3s var(--spring);
 }
 .mail button svg {
   grid-area: 1 / 1;
@@ -574,16 +574,8 @@ blockquote {
   width: 22px;
   height: 22px;
 }
-.cx i,
-.mail {
-  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
-}
 .cx svg {
   transition: color 0.2s ease;
-}
-.cx a:active i,
-.mail button:active {
-  transform: scale(0.95);
 }
 .mail a:focus-visible,
 .mail button:focus-visible {
@@ -591,12 +583,6 @@ blockquote {
   outline-offset: 2px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .cx a:hover i {
-    transform: translateY(-3px);
-  }
-  .cx a:hover:active i {
-    transform: scale(0.95);
-  }
   .cx a:hover svg {
     color: var(--gold);
   }
@@ -624,7 +610,6 @@ blockquote {
   border: 1px solid var(--rule);
   outline-offset: 5px;
   border-radius: 6px;
-  overflow: hidden;
   background: var(--ink);
   color: #fff;
   font:
@@ -636,6 +621,7 @@ blockquote {
 .play img {
   width: 100%;
   height: auto;
+  border-radius: 5px 5px 0 0;
 }
 .play span {
   display: flex;
@@ -680,6 +666,123 @@ blockquote {
     sans-serif;
   cursor: pointer;
 }
+/* Every button is a key with a gold edge under it. A press pushes the face down until the edge is gone, and
+   letting go springs it back. main.js adds .down so that a very quick click still shows the whole press. */
+:root {
+  --spring: cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+.btn,
+.menu summary,
+.play,
+.film button,
+.mail,
+.cx i {
+  --deep: 5px;
+  --rim: inset 0 0 0 0 transparent;
+  box-shadow:
+    var(--rim),
+    0 var(--deep) 0 var(--edge, #c48a28),
+    0 calc(var(--deep) + 9px) 16px -8px #14302a73;
+  transition:
+    transform 0.34s var(--spring),
+    box-shadow 0.34s var(--spring),
+    filter 0.2s ease;
+}
+.btn.alt,
+.mail,
+.cx i {
+  border: 1px solid var(--rule);
+  --rim: inset 0 0 0 4px #fff, inset 0 0 0 5px var(--rule);
+}
+.btn.alt {
+  padding: 13px 25px;
+}
+.menu summary,
+.film button {
+  --deep: 4px;
+}
+.btn:is(:active, .down),
+.menu summary:is(:active, .down),
+.play:is(:active, .down),
+.film button:is(:active, .down),
+.mail:has(a:is(:active, .down)),
+.cx a:is(:active, .down) i {
+  transform: translateY(var(--deep));
+  box-shadow:
+    var(--rim),
+    0 0 0 var(--edge, #c48a28),
+    0 2px 4px -1px #14302a73;
+  filter: brightness(0.94);
+  transition-duration: 0.07s;
+  transition-timing-function: ease-out;
+}
+.mail button:is(:active, .down) {
+  transform: translateY(2px) scale(0.9);
+  transition-duration: 0.07s;
+}
+/* The area that takes the click reaches past the face, so a press on the very edge still counts */
+.btn,
+.menu summary,
+.play,
+.film button,
+.mail a,
+.mail button,
+.go,
+nav span a {
+  position: relative;
+}
+.btn::after,
+.menu summary::after,
+.play::after,
+.film button::after,
+.mail a::after,
+.mail button::after,
+.go::after,
+nav span a::after {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}
+
+/* Text links sink onto their own underline */
+.go,
+nav span a {
+  display: inline-block;
+}
+.go,
+nav span a,
+.mo a,
+.it a {
+  transition:
+    transform 0.3s var(--spring),
+    text-underline-offset 0.3s var(--spring);
+}
+.go:is(:active, .down),
+nav span a:is(:active, .down) {
+  transform: translateY(2px);
+  transition-duration: 0.07s;
+}
+.go:is(:active, .down),
+.mo a:is(:active, .down),
+.it a:is(:active, .down) {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  transition-duration: 0.07s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:active, .down),
+  .play:hover:not(:active, .down),
+  .film button:hover:not(:active, .down),
+  .menu summary:hover:not(:active, .down),
+  .cx a:hover:not(:active, .down) i {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--rim),
+      0 calc(var(--deep) + 2px) 0 var(--edge, #c48a28),
+      0 calc(var(--deep) + 13px) 20px -8px #14302a73;
+  }
+}
+
 /* Wide but short windows, such as a laptop browser with toolbars */
 @media (min-width: 861px) {
   .sk p {
@@ -837,6 +940,9 @@ blockquote {
   }
   #gl {
     transition: none;
+  }
+  :root {
+    --spring: ease-out;
   }
 }
 @media print {

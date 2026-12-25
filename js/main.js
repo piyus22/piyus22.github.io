@@ -115,6 +115,17 @@
     if (small() && menu.open && !menu.contains(e.target)) menu.open = false;
   });
 
+  // A quick click is over before the eye catches it, so the button stays down for a moment and then springs back.
+  let since = 0;
+  document.addEventListener("pointerdown", () => (since = performance.now()), { passive: true });
+  document.addEventListener("click", (e) => {
+    const key = e.target.closest("a, button, summary");
+    if (!key || !e.detail) return; // Enter and Space act at once, without the show
+    navigator.vibrate?.(8);
+    key.classList.add("down");
+    setTimeout(() => key.classList.remove("down"), Math.max(30, 150 - (performance.now() - since)));
+  });
+
   // Copies the address for people without a mail app. The icon turns into a tick, and screen readers hear it.
   const copy = document.querySelector(".mail button"),
     said = document.querySelector(".said");
