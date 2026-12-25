@@ -836,9 +836,6 @@ nav span a:is(:active, .down) {
     --h2: clamp(38px, 10.8vw, 56px);
     --pad: 84px;
   }
-  #poster {
-    background: url(../images/helix-tall.webp) 50% 50% / auto 100% no-repeat;
-  }
   nav span {
     display: none;
   }

@@ -22,6 +22,7 @@
     mid = [],
     box = [],
     medalBox = [0, 1],
+    band = 1,
     resizeCanvas = () => {};
   function measure() {
     const w = innerWidth,
@@ -34,11 +35,15 @@
     mid = box.map(([a, b]) => (a + b) / 2);
     const m = win.getBoundingClientRect();
     medalBox = [m.top + y, m.height];
-    if (w !== W || h !== H) {
+    const above = parseFloat(getComputedStyle(open[0]).paddingTop);
+    if (w !== W || h !== H || above !== band) {
+      band = above;
       W = w;
       H = h;
       resizeCanvas();
     }
+    // A short opening on a phone still starts from the pose in the still image.
+    if (upright()) mid[0] = Math.max(mid[0], innerHeight / 2);
   }
   new ResizeObserver(measure).observe(document.body);
   addEventListener("resize", measure);
@@ -363,14 +368,34 @@
     let ratio = Math.min(devicePixelRatio, small() ? 2 : 1.6),
       p = null,
       q = 0,
-      time = 0;
+      time = 0,
+      lying = null;
     resizeCanvas = () => {
       R.setPixelRatio(ratio);
       R.setSize(W, H, false);
       C.aspect = W / H;
       C.zoom = !upright() ? Math.min(1, C.aspect / 1.6) : 1;
       C.updateProjectionMatrix();
+      lying = null;
+      if (!upright()) canvas.classList.remove("lying");
       if (p !== null && draw) draw([p, q], 1, 0);
+    };
+    // On a phone the opening has only a band above the name, so there the helix lies on its side and fits it whole.
+    // t is 1 in the opening and 0 from the first project on; the turn between them happens behind the About section.
+    const lieDown = (t, y) => {
+      canvas.classList.toggle("lying", t > 0.5);
+      if (t === 0 && lying === 0) return;
+      lying = t;
+      const to = (a, b) => a + (b - a) * t;
+      C.position.set(0, to(C.position.y, y - 13), to(C.position.z, 17));
+      sun.position.set(to(-6, 7), y + to(7, -9), 7);
+      sun.target.position.y = y - 13 * t;
+      C.rotation.z = to(C.rotation.z, -1.44);
+      // One unit of helix is always the same share of the band, so the still image fits every phone.
+      C.zoom = to(1, (17 * Math.tan(Math.PI / 12) * 2 * band * 0.158) / H);
+      C.updateProjectionMatrix();
+      C.projectionMatrix.elements[9] = -to(0, 1 - (2 * band * 0.51) / H);
+      C.projectionMatrixInverse.copy(C.projectionMatrix).invert();
     };
     const render = (pose, k, dt) => {
       p = p === null ? pose[0] : p + (pose[0] - p) * k;
@@ -384,10 +409,12 @@
       C.rotation.z = mix(tilt, q);
       sun.position.set(-x - 6, y + 7, 7);
       sun.target.position.set(0, y, 0);
+      if (phone) lieDown(1 - Math.min(1, q), y);
       // Draw only the stretch of helix near the screen.
+      const reach = phone && q < 1 ? LEN : 10;
       for (const [geo, segments, size] of parts) {
-        const from = Math.max(0, Math.floor(((TOP - y - 10) / LEN) * segments)),
-          to = Math.min(segments, Math.ceil(((TOP - y + 10) / LEN) * segments));
+        const from = Math.max(0, Math.floor(((TOP - y - reach) / LEN) * segments)),
+          to = Math.min(segments, Math.ceil(((TOP - y + reach) / LEN) * segments));
         geo.setDrawRange(from * size, (to - from) * size);
       }
       R.render(S, C);

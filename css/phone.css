@@ -9,6 +9,7 @@ html:has(.film[open]) {
 }
 :root {
   --h2: clamp(34px, 10.8vw, 56px);
+  --band: clamp(170px, 100svh - 494px, 52svh); /* the space above the name, where the helix lies */
 }
 a,
 button,
@@ -28,10 +29,23 @@ summary {
   -webkit-mask-image: linear-gradient(transparent, #000 64px, #000 calc(100svh - 90px), transparent 100svh);
   mask-image: linear-gradient(transparent, #000 64px, #000 calc(100svh - 90px), transparent 100svh);
 }
+/* In the opening the helix lies whole in the band above the name, so only its top edge is softened. */
+#gl.lying,
+#poster {
+  -webkit-mask-image: linear-gradient(transparent, #000 14px);
+  mask-image: linear-gradient(transparent, #000 14px);
+}
 .hero .t::before,
 .ch .t::before {
   bottom: -90px;
   background: linear-gradient(#c3d3ca00, var(--bg) 70px, var(--bg) calc(100% - 90px), #c3d3ca00);
+}
+#poster {
+  background: url(../images/helix-phone.webp) 50% 0 / auto calc(var(--band) * 1.25) no-repeat;
+}
+.hero .t::before {
+  top: -20px;
+  background: linear-gradient(#c3d3ca00, var(--bg) 20px, var(--bg) calc(100% - 90px), #c3d3ca00);
 }
 .film video {
   outline: none;
@@ -70,7 +84,12 @@ nav b {
   pointer-events: auto;
 }
 .menu summary {
-  padding: 10px 22px;
+  --rim: inset 0 0 0 4px #fff, inset 0 0 0 5px var(--rule);
+  padding: 9px 21px;
+  border: 1px solid var(--rule);
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
 }
 .menu ul {
   width: 230px;
@@ -88,7 +107,7 @@ nav b {
 
 /* Name, sentence and button all fit on the first screen, whatever the phone. */
 .hero {
-  padding-top: clamp(170px, 100svh - 494px, 52svh);
+  padding-top: var(--band);
 }
 .hero .lead {
   margin: 20px 0 24px;
