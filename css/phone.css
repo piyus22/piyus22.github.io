@@ -93,14 +93,11 @@ nav b {
 .hero .lead {
   margin: 20px 0 24px;
 }
-.btn {
-  margin-right: 12px;
+.hero .keys {
+  gap: 12px;
 }
 .proof {
   margin-top: 24px;
-}
-.go {
-  padding: 12px 0;
 }
 .mo a,
 .it a {
@@ -165,12 +162,14 @@ nav b {
     font-size: 18px;
     margin: 14px 0 18px;
   }
-  .btn,
-  .btn.alt {
+  .btn {
     padding: 13px;
   }
-  .btn:not(.alt) {
-    margin-right: 8px;
+  .btn.alt {
+    padding: 12px;
+  }
+  .hero .keys {
+    gap: 8px;
   }
 }
 

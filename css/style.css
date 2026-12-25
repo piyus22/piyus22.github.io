@@ -128,14 +128,6 @@ blockquote {
 .nb {
   white-space: nowrap;
 }
-.go + .go {
-  margin-left: 26px;
-}
-.go {
-  font-weight: 600;
-  display: inline-block;
-  padding: 10px 0;
-}
 
 /* The sculpture. A still of its first frame shows at once, and the live canvas fades in on top of it. */
 #poster {
@@ -273,12 +265,19 @@ nav a {
   padding: 14px 26px;
   text-decoration: none;
   font-weight: 600;
-  margin-right: 16px;
 }
 .btn.alt {
   background: #fff;
   color: var(--ink);
-  margin-right: 0;
+}
+/* Dark buttons move you around the page, porcelain ones open a project */
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.ch .keys {
+  margin-top: 24px;
 }
 .ch {
   min-height: 130vh;
@@ -727,7 +726,6 @@ blockquote {
 .film button,
 .mail a,
 .mail button,
-.go,
 nav span a {
   position: relative;
 }
@@ -737,7 +735,6 @@ nav span a {
 .film button::after,
 .mail a::after,
 .mail button::after,
-.go::after,
 nav span a::after {
   content: "";
   position: absolute;
@@ -745,11 +742,9 @@ nav span a::after {
 }
 
 /* Text links sink onto their own underline */
-.go,
 nav span a {
   display: inline-block;
 }
-.go,
 nav span a,
 .mo a,
 .it a {
@@ -757,12 +752,10 @@ nav span a,
     transform 0.3s var(--spring),
     text-underline-offset 0.3s var(--spring);
 }
-.go:is(:active, .down),
 nav span a:is(:active, .down) {
   transform: translateY(2px);
   transition-duration: 0.07s;
 }
-.go:is(:active, .down),
 .mo a:is(:active, .down),
 .it a:is(:active, .down) {
   text-underline-offset: 3px;
@@ -949,7 +942,7 @@ nav span a:is(:active, .down) {
   #gl,
   #poster,
   nav,
-  .btn {
+  .hero .btn {
     display: none;
   }
   .hero,
