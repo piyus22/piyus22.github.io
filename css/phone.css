@@ -2,7 +2,6 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: 0;
 }
 html:has(.film[open]) {
   overflow: hidden;
@@ -96,8 +95,16 @@ nav b {
   background: #14302a14;
 }
 
-#edu {
-  scroll-margin-top: 40px;
+/* Safari on iPhone shows the page behind its clock, so links go that much further to leave the last section behind. */
+@supports (-webkit-touch-callout: none) {
+  @media (orientation: portrait) {
+    main [id] {
+      scroll-margin-top: -62px;
+    }
+    #edu {
+      scroll-margin-top: -22px;
+    }
+  }
 }
 
 /* Name, sentence and button all fit on the first screen, whatever the phone. */

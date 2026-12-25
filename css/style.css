@@ -37,7 +37,6 @@ body {
   overflow-x: clip;
 }
 html {
-  scroll-padding-top: 40px;
   scroll-behavior: smooth;
 }
 body {
@@ -457,6 +456,9 @@ blockquote {
 .ed p {
   margin-top: 10px;
 }
+#edu {
+  scroll-margin-top: 40px; /* it has no space of its own above the title */
+}
 .end {
   min-height: 100vh;
 }
@@ -856,6 +858,9 @@ nav span a:is(:active, .down) {
     padding: 52vh 0 0;
     padding-top: 52svh;
     min-height: 0;
+  }
+  .end {
+    min-height: 100svh;
   }
   .hero .t,
   .ch .t,

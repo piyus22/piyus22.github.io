@@ -49,6 +49,12 @@
   addEventListener("resize", measure);
   sideways.addEventListener("change", () => resizeCanvas());
   measure();
+  // A link straight to a section lands before the fonts have settled the layout, so line it up once more.
+  const at = location.hash && document.getElementById(location.hash.slice(1));
+  if (at && performance.getEntriesByType("navigation")[0]?.type === "navigate")
+    Promise.all([document.fonts.ready, new Promise((r) => addEventListener("load", r))]).then(() => {
+      if (Math.abs(at.getBoundingClientRect().top) < 100) at.scrollIntoView({ behavior: "instant" });
+    });
 
   // Each open section owns one pose. The helix crosses the page in the gap between two sections,
   // while the text on one side has faded and the text on the other has not appeared yet.
@@ -152,6 +158,7 @@
 
   // One loop drives everything. Easing depends on elapsed time, so it feels the same at 60 and 120 Hz.
   let last = 0,
+    seen = false,
     swing = null,
     draw = null;
   function loop(now) {
@@ -167,7 +174,10 @@
       swing = swing === null ? to : swing + (to - swing) * (1 - Math.exp(-dt / 220));
       medal.style.transform = `rotate(${swing.toFixed(3)}deg)`;
     }
-    if (draw && !film.open && box.some(([a, b]) => a < y + H && b > y)) draw(pose, k, dt);
+    // Coming back into view, the helix is already in place instead of swinging over from where it was last seen.
+    const on = box.some(([a, b]) => a < y + H && b > y);
+    if (draw && !film.open && on) draw(pose, seen ? k : 1, dt);
+    seen = on;
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
