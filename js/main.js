@@ -78,19 +78,25 @@
   // The launch video loads only when someone asks for it, and the helix rests while it plays.
   const film = document.querySelector(".film"),
     video = film.querySelector("video");
+  let play = null; // the button that opened the video
   function load(at) {
-    const tall = matchMedia("(max-width: 860px) and (orientation: portrait)").matches,
-      src = tall ? video.dataset.tall : video.dataset.wide;
+    const { wide, tall: portrait } = play.dataset,
+      tall = !!portrait && matchMedia("(max-width: 860px) and (orientation: portrait)").matches,
+      src = tall ? portrait : wide;
     film.classList.toggle("tall", tall);
     if (video.getAttribute("src") === src) return;
     video.src = src;
     if (at) video.addEventListener("loadedmetadata", () => (video.currentTime = at), { once: true });
   }
-  document.querySelector(".play").addEventListener("click", () => {
-    load(0);
-    film.showModal();
-    video.play().catch(() => {});
-  });
+  document.querySelectorAll(".play").forEach((b) =>
+    b.addEventListener("click", () => {
+      play = b;
+      film.setAttribute("aria-label", b.dataset.film);
+      load(0);
+      film.showModal();
+      video.play().catch(() => {});
+    }),
+  );
   // Turning the phone swaps to the version that fits and carries on from the same moment.
   sideways.addEventListener("change", () => {
     if (!film.open) return;
@@ -98,8 +104,7 @@
     load(video.currentTime);
     if (playing) video.play().catch(() => {});
     // The page behind is laid out again, so keep the reader's place for when the video closes.
-    const back = () =>
-      document.querySelector(".play").scrollIntoView({ block: "center", behavior: "instant" });
+    const back = () => play.scrollIntoView({ block: "center", behavior: "instant" });
     back();
     setTimeout(back, 400);
   });
@@ -246,7 +251,7 @@
       CMP = { A: "T", T: "A", G: "C", C: "G" };
     const RAD = 1.75,
       PIT = 6.4,
-      LEN = 6 * PIT,
+      LEN = 7 * PIT,
       TOP = 6,
       G = new THREE.Group();
     S.add(G);
@@ -286,7 +291,7 @@
     });
     const parts = []; // geometry, segments along the helix, indices per segment
     function strand(k) {
-      const n = 840,
+      const n = 980,
         m = 18,
         P = [],
         U = [],
@@ -307,7 +312,7 @@
             u = Math.sign(cf) * Math.abs(cf) ** 0.8 * 0.1,
             v = Math.sign(sf) * Math.abs(sf) ** 0.8 * 0.5;
           P.push(c * RAD + N.x * u + B.x * v, y + B.y * v, s * RAD + N.z * u + B.z * v);
-          U.push(cf >= -0.001 ? (i / n) * 3 : 0.0005, cf >= -0.001 ? 0.5 + v : 0.97);
+          U.push(cf >= -0.001 ? (i / n) * 3.5 : 0.0005, cf >= -0.001 ? 0.5 + v : 0.97);
         }
         if (i % 4 == 0)
           [0.5, -0.5].forEach((q, z) => E[z].push(V(c * RAD + B.x * q, y + B.y * q, s * RAD + B.z * q)));
@@ -339,8 +344,8 @@
       G.add(M);
       parts.push([g, n, m * 6]);
       for (const e of E) {
-        const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(e), 760, 0.042, 8), gold);
-        parts.push([t.geometry, 760, 8 * 6]);
+        const t = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(e), 888, 0.042, 8), gold);
+        parts.push([t.geometry, 888, 8 * 6]);
         t.castShadow = true;
         G.add(t);
       }
@@ -371,10 +376,10 @@
     strand(1);
     await rest();
 
-    const side = [2.45, -2.5, 2.5, -2.5, 2.5, 2.4],
-      tilt = [0.36, 0.26, -0.22, 0.3, -0.2, -0.3],
-      dist = [13, 14, 12.6, 13.6, 12.6, 12.6];
-    const right = [2.45, 3.1, 3.1, 3.1, 3.1, 2.7];
+    const side = [2.45, -2.5, 2.5, -2.5, 2.5, -2.5, 2.4],
+      tilt = [0.36, 0.26, -0.22, 0.3, -0.2, 0.28, -0.3],
+      dist = [13, 14, 12.6, 13.6, 12.6, 13.6, 12.6];
+    const right = [2.45, 3.1, 3.1, 3.1, 3.1, 3.1, 2.7];
     let ratio = Math.min(devicePixelRatio, small() ? 2 : 1.6),
       p = null,
       q = 0,

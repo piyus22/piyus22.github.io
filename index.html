@@ -191,7 +191,14 @@
                 Lab reports are written for doctors. Aevum turns yours into plain biomarkers and trends, and
                 reads the document on your own device, so your health data can stay with you.
               </p>
-              <button class="play" type="button" aria-haspopup="dialog">
+              <button
+                class="play"
+                type="button"
+                aria-haspopup="dialog"
+                data-film="Aevum Health launch video"
+                data-wide="video/aevum-launch.mp4"
+                data-tall="video/aevum-launch-tall.mp4"
+              >
                 <img loading="lazy" src="images/aevum-poster.webp" alt="" width="1000" height="563" /><span
                   >Watch the launch video</span
                 >
@@ -208,7 +215,43 @@
             </div>
           </div>
         </section>
-        <section class="ch" id="sugar">
+        <section class="ch" id="pharmcare">
+          <div class="w">
+            <div class="t">
+              <h2>PharmCare</h2>
+              <p>
+                The same medicine can work differently in two people, and genes are part of the reason.
+                PharmCare reads your DNA file on your own device and shows what published CPIC guidelines say
+                about your medicines, for research and education.
+              </p>
+              <button
+                class="play"
+                type="button"
+                aria-haspopup="dialog"
+                data-film="PharmCare launch video"
+                data-wide="video/pharmcare-launch.mp4"
+              >
+                <img
+                  loading="lazy"
+                  src="images/pharmcare-poster.webp"
+                  alt=""
+                  width="1000"
+                  height="563"
+                /><span>Watch the launch video</span>
+              </button>
+              <dl>
+                <dt>Covers</dt>
+                <dd>59 medicines and 16 genes</dd>
+                <dt>Built with</dt>
+                <dd>Python, PyPGx, Pyodide, Cloudflare</dd>
+              </dl>
+              <div class="keys">
+                <a class="btn" href="https://pharm-care.piyus23-pm.workers.dev/">Open PharmCare</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="ch r" id="sugar">
           <div class="w">
             <div class="t">
               <h2>SUGAR</h2>
@@ -483,15 +526,8 @@
         </div>
       </section>
     </main>
-    <dialog class="film" aria-label="Aevum Health launch video">
-      <video
-        controls
-        playsinline
-        preload="none"
-        data-wide="video/aevum-launch.mp4"
-        data-tall="video/aevum-launch-tall.mp4"
-      ></video
-      ><button type="button">Close</button>
+    <dialog class="film">
+      <video controls playsinline preload="none"></video><button type="button">Close</button>
     </dialog>
 
     <script defer src="js/vendor/three.min.js"></script>
