@@ -102,7 +102,12 @@ nav b {
       scroll-margin-top: -62px;
     }
     #edu {
-      scroll-margin-top: -22px;
+      scroll-margin-top: 22px;
+    }
+    /* The opening reaches behind the toolbar as well, so the next section does not peek through it. */
+    .hero {
+      align-items: flex-start;
+      min-height: calc(100lvh + 70px);
     }
   }
 }
