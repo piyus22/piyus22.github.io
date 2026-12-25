@@ -369,6 +369,7 @@
       p = null,
       q = 0,
       time = 0,
+      roll = 0,
       lying = null;
     resizeCanvas = () => {
       R.setPixelRatio(ratio);
@@ -387,9 +388,11 @@
       if (t === 0 && lying === 0) return;
       lying = t;
       const to = (a, b) => a + (b - a) * t;
-      C.position.set(0, to(C.position.y, y - 13), to(C.position.z, 17));
-      sun.position.set(to(-6, 7), y + to(7, -9), 7);
-      sun.target.position.y = y - 13 * t;
+      // Scrolling slides it along its own length, as it does in the other sections.
+      const slide = Math.min(band, p * (mid[1] - mid[0])) / (band * 0.158) / 2;
+      C.position.set(0, to(C.position.y, y - 13 - slide), to(C.position.z, 17));
+      sun.position.set(to(-6, 7), y + to(7, -9 - slide), 7);
+      sun.target.position.y = y - (13 + slide) * t;
       C.rotation.z = to(C.rotation.z, -1.44);
       // One unit of helix is always the same share of the band, so the still image fits every phone.
       C.zoom = to(1, (17 * Math.tan(Math.PI / 12) * 2 * band * 0.158) / H);
@@ -401,20 +404,25 @@
       p = p === null ? pose[0] : p + (pose[0] - p) * k;
       q = p === null ? pose[1] : q + (pose[1] - q) * k;
       if (!still && canvas.dataset.live) time += dt;
+      // Lying down it is drawn smaller, so it turns faster there to cross the screen at the same pace as elsewhere.
+      if (!still && canvas.dataset.live && upright())
+        roll += dt * 0.0003 * Math.max(0, 1 - q) * (time / (time + 2500));
       const phone = upright(),
         y = -p * 4.6,
         x = phone ? 0 : mix(sideways.matches ? right : side, q);
-      G.rotation.y = 0.9 + p * 1.1 + ((time * time) / (time + 2500)) * 0.0001;
+      G.rotation.y = 0.9 + p * 1.1 + ((time * time) / (time + 2500)) * 0.0001 + roll;
       C.position.set(-x, y + (phone ? -2.2 : 0), mix(dist, q) * (phone ? 1.25 : 1));
       C.rotation.z = mix(tilt, q);
       sun.position.set(-x - 6, y + 7, 7);
       sun.target.position.set(0, y, 0);
       if (phone) lieDown(1 - Math.min(1, q), y);
       // Draw only the stretch of helix near the screen.
-      const reach = phone && q < 1 ? LEN : 10;
+      const flat = phone ? Math.max(0, 1 - q) : 0,
+        reach = 10 + 9 * flat,
+        at = TOP - y + 13 * flat;
       for (const [geo, segments, size] of parts) {
-        const from = Math.max(0, Math.floor(((TOP - y - reach) / LEN) * segments)),
-          to = Math.min(segments, Math.ceil(((TOP - y + reach) / LEN) * segments));
+        const from = Math.max(0, Math.floor(((at - reach) / LEN) * segments)),
+          to = Math.min(segments, Math.ceil(((at + reach) / LEN) * segments));
         geo.setDrawRange(from * size, (to - from) * size);
       }
       R.render(S, C);
