@@ -258,17 +258,19 @@
             <div class="t">
               <h2>SUGAR</h2>
               <p>
-                A public 100,000-row diabetes benchmark had two lab columns that gave away the answers. I
-                rebuilt it without them, and six everyday questions still beat the standard ADA risk
-                questionnaire.
+                Do people with diabetes die sooner? I analysed national survey and death records for 48,249
+                US adults. People with diagnosed diabetes died at 1.8 times the rate of others of the same
+                age, sex and ethnicity. I also tested five survival models on later survey years. A simple
+                Cox model did as well as a neural network, so it powers the app, which estimates 10-year
+                survival in your browser.
               </p>
               <dl>
                 <dt>Role</dt>
                 <dd>Personal project</dd>
                 <dt>Result</dt>
-                <dd>PR-AUC 0.324, against 0.260 for the ADA questionnaire</dd>
+                <dd>1.8 times the death rate (95% CI 1.68 to 1.92), matched in R's survey package</dd>
                 <dt>Built with</dt>
-                <dd>Python, LightGBM, SHAP</dd>
+                <dd>Python, R, scikit-learn, JavaScript</dd>
               </dl>
               <div class="keys">
                 <a class="btn" href="https://sugar.piyus23-pm.workers.dev/">Open SUGAR</a
