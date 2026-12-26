@@ -800,6 +800,25 @@ nav span a:is(:active, .down) {
   .play + dl {
     margin: 16px 0 4px;
   }
+  /* The longest text of the projects, so its video is smaller to keep the section on one screen. */
+  #sugar .play {
+    width: 220px;
+  }
+  #sugar .play span {
+    padding-inline: 14px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1181px) and (max-height: 760px) {
+  #sugar .t {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 26px;
+    align-items: center;
+  }
+  #sugar .t > :is(h2, p, .keys) {
+    grid-column: 1 / -1;
+  }
 }
 @media (min-width: 861px) and (max-width: 1180px) {
   nav span {
