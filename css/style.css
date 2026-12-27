@@ -165,18 +165,29 @@ header {
 nav {
   position: absolute;
   z-index: 3;
-  top: 30px;
+  top: 22px;
   left: 0;
   right: 0;
   font-weight: 500;
 }
 nav .w {
   display: flex;
-  gap: 44px;
+  align-items: center;
+  gap: 28px;
 }
+/* The links share one pill, and the one under the pointer gets a pill of its own inside it */
 nav span {
   display: flex;
-  gap: 22px;
+  padding: 5px;
+  border-radius: 99px;
+  background: #e4ebe5;
+}
+nav span a {
+  padding: 4px 11px;
+  border-radius: 99px;
+}
+nav span a:focus-visible {
+  outline-offset: -2px;
 }
 nav a {
   text-decoration: none;
@@ -203,16 +214,17 @@ nav a {
 .menu ul {
   position: absolute;
   right: 0;
-  top: 54px;
-  background: var(--paper);
-  border-radius: 12px;
-  padding: 10px 0;
+  top: 60px;
+  background: #e4ebe5;
+  border-radius: 28px;
+  padding: 8px;
   width: 210px;
   box-shadow: 0 14px 40px #14302a33;
 }
 .menu li a {
   display: block;
-  padding: 12px 24px;
+  padding: 12px 20px;
+  border-radius: 99px;
 }
 .skip {
   position: absolute;
@@ -746,7 +758,12 @@ nav span a,
 .it a {
   transition:
     transform 0.3s var(--spring),
+    background 0.2s,
     text-underline-offset 0.3s var(--spring);
+}
+nav span a:is(:active, .down),
+.menu li a:is(:active, .down) {
+  background: #fff;
 }
 nav span a:is(:active, .down) {
   transform: translateY(2px);
@@ -759,6 +776,9 @@ nav span a:is(:active, .down) {
   transition-duration: 0.07s;
 }
 @media (hover: hover) and (pointer: fine) {
+  nav a:hover {
+    background: #fff;
+  }
   .btn:hover:not(:active, .down),
   .play:hover:not(:active, .down),
   .film button:hover:not(:active, .down),
@@ -801,7 +821,8 @@ nav span a:is(:active, .down) {
     margin: 16px 0 4px;
   }
 }
-@media (min-width: 861px) and (max-width: 1180px) {
+@media (min-width: 861px) and (max-width: 1279px) {
+  /* Below this the pill would run into the helix */
   nav span {
     display: none;
   }
@@ -812,6 +833,8 @@ nav span a:is(:active, .down) {
   .menu {
     display: block;
   }
+}
+@media (min-width: 861px) and (max-width: 1180px) {
   .about img {
     height: auto;
     width: 36vw;

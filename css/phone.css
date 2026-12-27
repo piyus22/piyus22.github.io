@@ -89,10 +89,7 @@ nav b {
   width: 230px;
 }
 .menu li a {
-  padding: 11px 24px;
-}
-.menu li a:active {
-  background: #14302a14;
+  padding: 11px 20px;
 }
 
 /* Safari on iPhone shows the page behind its clock, so links go that much further to leave the last section behind. */
