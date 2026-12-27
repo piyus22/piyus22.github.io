@@ -172,18 +172,19 @@ nav {
 }
 nav .w {
   display: flex;
-  align-items: center;
-  gap: 28px;
 }
-/* The links share one pill, and the one under the pointer gets a pill of its own inside it */
+/* The links share one white pill with the gold rim of the buttons. It starts where the name below starts, and
+   has no gold edge under it because the pill itself is not a button. */
 nav span {
   display: flex;
-  padding: 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
   border-radius: 99px;
-  background: #e4ebe5;
+  background: #fff;
+  box-shadow: 0 9px 16px -10px #14302a59;
 }
 nav span a {
-  padding: 4px 11px;
+  padding: 5px 14px;
   border-radius: 99px;
 }
 nav span a:focus-visible {
@@ -194,9 +195,21 @@ nav a {
 }
 .menu {
   display: none;
-}
-.menu {
   position: relative;
+}
+/* The page fades back while the list is open. A tap on it closes the list (main.js). */
+.menu[open]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: #c3d3cae0;
+  cursor: pointer;
+  animation: fade 0.2s;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
 }
 
 .menu summary {
@@ -211,20 +224,49 @@ nav a {
 .menu summary::-webkit-details-marker {
   display: none;
 }
+/* Each link is a pill of its own. They share one width and drop in one after another. The open Menu button
+   grows to that width too, so it sits right above the first link. */
+.menu[open] summary {
+  text-align: center;
+}
 .menu ul {
-  position: absolute;
-  right: 0;
-  top: 60px;
-  background: #e4ebe5;
-  border-radius: 28px;
-  padding: 8px;
-  width: 210px;
-  box-shadow: 0 14px 40px #14302a33;
+  position: relative;
+  margin-top: 15px;
+  display: grid;
+  gap: 8px;
+}
+.menu li {
+  animation: drop 0.3s calc(var(--i, 0) * 35ms) backwards;
+}
+.menu li:nth-child(2) {
+  --i: 1;
+}
+.menu li:nth-child(3) {
+  --i: 2;
+}
+.menu li:nth-child(4) {
+  --i: 3;
+}
+.menu li:nth-child(5) {
+  --i: 4;
+}
+.menu li:nth-child(6) {
+  --i: 5;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
 .menu li a {
   display: block;
-  padding: 12px 20px;
+  padding: 9px 22px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--rule);
   border-radius: 99px;
+  box-shadow: 0 9px 16px -10px #14302a59;
 }
 .skip {
   position: absolute;
@@ -763,7 +805,7 @@ nav span a,
 }
 nav span a:is(:active, .down),
 .menu li a:is(:active, .down) {
-  background: #fff;
+  background: #e4ebe5;
 }
 nav span a:is(:active, .down) {
   transform: translateY(2px);
@@ -777,7 +819,7 @@ nav span a:is(:active, .down) {
 }
 @media (hover: hover) and (pointer: fine) {
   nav a:hover {
-    background: #fff;
+    background: #e4ebe5;
   }
   .btn:hover:not(:active, .down),
   .play:hover:not(:active, .down),
@@ -821,20 +863,16 @@ nav span a:is(:active, .down) {
     margin: 16px 0 4px;
   }
 }
-@media (min-width: 861px) and (max-width: 1279px) {
-  /* Below this the pill would run into the helix */
+@media (min-width: 861px) and (max-width: 1180px) {
   nav span {
     display: none;
   }
   nav .w {
-    justify-content: space-between;
-    align-items: center;
+    justify-content: flex-end;
   }
   .menu {
     display: block;
   }
-}
-@media (min-width: 861px) and (max-width: 1180px) {
   .about img {
     height: auto;
     width: 36vw;
@@ -867,8 +905,7 @@ nav span a:is(:active, .down) {
     display: none;
   }
   nav .w {
-    justify-content: space-between;
-    align-items: center;
+    justify-content: flex-end;
   }
   .menu {
     display: block;
@@ -947,6 +984,9 @@ nav span a:is(:active, .down) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .menu li {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }

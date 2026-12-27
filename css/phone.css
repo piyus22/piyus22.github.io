@@ -76,20 +76,11 @@ nav.away:not(:focus-within) {
   opacity: 0;
   visibility: hidden;
 }
-nav b {
-  display: none; /* the name is already the headline right below */
-}
 .menu {
   pointer-events: auto;
 }
 .menu summary {
   padding: 9px 21px;
-}
-.menu ul {
-  width: 230px;
-}
-.menu li a {
-  padding: 11px 20px;
 }
 
 /* Safari on iPhone shows the page behind its clock, so links go that much further to leave the last section behind. */
@@ -272,9 +263,11 @@ nav b {
     width: min(86vw, (100dvh - 96px) * 16 / 9);
     max-height: none;
   }
+  .menu[open] summary {
+    margin-left: calc(50% + 4px); /* above the right one of the two columns */
+  }
   .menu ul {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 380px;
+    grid-template: repeat(3, auto) / 1fr 1fr;
+    grid-auto-flow: column;
   }
 }

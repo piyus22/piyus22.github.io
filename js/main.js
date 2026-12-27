@@ -128,7 +128,7 @@
     }
   }
   document.addEventListener("click", (e) => {
-    if (small() && menu.open && !menu.contains(e.target)) menu.open = false;
+    if (menu.open && (e.target === menu || !menu.contains(e.target))) menu.open = false;
   });
 
   // A quick click is over before the eye catches it, so the button stays down for a moment and then springs back.
