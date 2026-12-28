@@ -800,7 +800,6 @@ nav span a,
 .it a {
   transition:
     transform 0.3s var(--spring),
-    background 0.2s,
     text-underline-offset 0.3s var(--spring);
 }
 nav span a:is(:active, .down),
